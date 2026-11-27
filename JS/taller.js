@@ -1,17 +1,17 @@
 document.addEventListener("DOMContentLoaded", function () {
 
   const STORAGE_KEY = "misProductos_v4";
-  const TAMANO_CANVAS = 500;     
-  const ANCHO_MIN = 0.05;        
-  const ANCHO_MAX = 1.5;        
-  const RADIO_ASA = 16;          
-  const DISTANCIA_ROTAR = 34;    
-  const DISENO_INICIAL = { cx: 0.5, cy: 0.42, ancho: 0.3, rot: 0, espejo: false }; 
-  const LADO_BORDADO = 480;      
+  const TAMANO_CANVAS = 500;
+  const ANCHO_MIN = 0.05;
+  const ANCHO_MAX = 1.5;
+  const RADIO_ASA = 16;
+  const DISTANCIA_ROTAR = 34;
+  const DISENO_INICIAL = { cx: 0.5, cy: 0.42, ancho: 0.3, rot: 0, espejo: false };
+  const LADO_BORDADO = 480;
 
 
-  const RECARGO_ESTAMPADO = 10000;  
-  const RECARGO_BORDADO = 25000;    
+  const RECARGO_ESTAMPADO = 10000;
+  const RECARGO_BORDADO = 25000;
 
   const COLORES = {
     blanco: "#ffffff",
@@ -1021,7 +1021,7 @@ document.addEventListener("DOMContentLoaded", function () {
       botonGuardar.classList.add = ("btn-success");
       botonGuardar.disabled = true;
 
-      if(btnIrCarrito){
+      if (btnIrCarrito) {
         btnIrCarrito.disabled = false;
       }
 
@@ -1030,18 +1030,18 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-    if(btnIrCarrito){
-    btnIrCarrito.addEventListener("click", function(){
+  if (btnIrCarrito) {
+    btnIrCarrito.addEventListener("click", function () {
       const pedidoActual = leerPedido();
-      if(!pedidoActual || pedidoActual.length === 0){
+      if (!pedidoActual || pedidoActual.length === 0) {
         avisar("Guarda al menos un producto antes de ir al carrito.", true);
         return;
       }
 
       const usuarioActivo = localStorage.getItem("usuarioActivo");
-      if(usuarioActivo){
+      if (usuarioActivo) {
         window.location.href = "vista-carrito.html";
-      }else{
+      } else {
         localStorage.setItem("redirigirDespuesDeLogin", "vista-carrito.html");
         window.location.href = "login.html";
       }
@@ -1050,6 +1050,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   //  ARRANQUE
   renderizarCarrusel();
-    
+
 
 });
