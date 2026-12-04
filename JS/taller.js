@@ -1,17 +1,17 @@
 document.addEventListener("DOMContentLoaded", function () {
 
   const STORAGE_KEY = "misProductos_v4";
-  const TAMANO_CANVAS = 500;
-  const ANCHO_MIN = 0.05;
-  const ANCHO_MAX = 1.5;
-  const RADIO_ASA = 16;
-  const DISTANCIA_ROTAR = 34;
-  const DISENO_INICIAL = { cx: 0.5, cy: 0.42, ancho: 0.3, rot: 0, espejo: false };
-  const LADO_BORDADO = 480;
+  const TAMANO_CANVAS = 500;     
+  const ANCHO_MIN = 0.05;        
+  const ANCHO_MAX = 1.5;        
+  const RADIO_ASA = 16;          
+  const DISTANCIA_ROTAR = 34;    
+  const DISENO_INICIAL = { cx: 0.5, cy: 0.42, ancho: 0.3, rot: 0, espejo: false }; 
+  const LADO_BORDADO = 480;      
 
 
-  const RECARGO_ESTAMPADO = 10000;
-  const RECARGO_BORDADO = 25000;
+  const RECARGO_ESTAMPADO = 10000;  
+  const RECARGO_BORDADO = 25000;    
 
   const COLORES = {
     blanco: "#ffffff",
@@ -932,7 +932,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   //  GUARDAR EL PRODUCTO PERSONALIZADO
 
-  // Crea una foto pequena de la prenda para mostrarla despues en el pedido
+  // Crea una foto pequeña de la prenda para mostrarla despues en el pedido
   function crearMiniatura(canvas) {
     const mini = document.createElement("canvas");
     mini.width = 240;
@@ -946,7 +946,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return mini.toDataURL("image/jpeg", 0.7);
   }
 
-  // Lee los pedidos ya guardados (si hay algun problema, devuelve una lista vacia)
+  // Lee los pedidos ya guardados 
   function leerPedido() {
     try {
       return JSON.parse(localStorage.getItem("miPedido")) || [];
@@ -955,82 +955,88 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  const btnIrCarrito = document.getElementById("btn-ir-carrito");
+const btnIrCarrito = document.getElementById("btn-ir-carrito");
 
-  botonGuardar.addEventListener("click", function () {
-    const p = productosTaller[indiceActual];
-    if (!p) return;
-
-    if (!p.talla) {
-      avisar("Elige una talla antes de guardar.", true);
-      return;
-    }
-
-    // La foto pequeña se toma sin el marco punteado para que quede limpia
+  function crearRegistro(p) {
     let vistaPrevia = "";
     try {
       dibujar(p, false);
       vistaPrevia = crearMiniatura(p.canvas);
     } catch (error) {
-      // Esto pasa si abres el HTML con doble clic en vez de usar un servidor
       console.warn("No se pudo crear la vista previa:", error);
     } finally {
       dibujar(p, true);
     }
 
-    const pedido = leerPedido();
-    const registro = {
+    return {
       id: p.id,
       nombre: p.nombre,
-      precio: precioUnitario(p),      // precio final por unidad (base + diseno)
-      precioBase: Number(p.precio),   // precio de la prenda sin diseno
-      recargoDiseno: recargoDiseno(p), // lo que se cobra extra por el diseno
+      precio: precioUnitario(p),
+      precioBase: Number(p.precio),
+      recargoDiseno: recargoDiseno(p),
       cantidad: p.cantidad,
       talla: p.talla,
       color: p.color,
       diseno: p.diseno ? p.diseno.nombre : null,
-      estiloDiseno: p.diseno ? p.diseno.estilo : null, // estampado o bordado
+      estiloDiseno: p.diseno ? p.diseno.estilo : null,
       ajustesDiseno: p.diseno
         ? {
-          cx: p.diseno.cx,
-          cy: p.diseno.cy,
-          ancho: p.diseno.ancho,
-          rot: p.diseno.rot,
-          espejo: p.diseno.espejo
-        }
+            cx: p.diseno.cx,
+            cy: p.diseno.cy,
+            ancho: p.diseno.ancho,
+            rot: p.diseno.rot,
+            espejo: p.diseno.espejo,
+          }
         : null,
-      vistaPrevia: vistaPrevia
+      vistaPrevia: vistaPrevia,
     };
+  }
 
-    // Si esa prenda ya estaba guardada, se reemplaza por la nueva version
-    const posicion = pedido.findIndex(function (item) {
-      return item.id === p.id;
+  botonGuardar.addEventListener("click", function () {
+    if (productosTaller.length === 0) return;
+
+    // validar que todas las prendas tengan una talla 
+    const sinTalla = productosTaller.findIndex(function (p) {
+      return !p.talla;
     });
-    if (posicion === -1) {
-      pedido.push(registro);
-    } else {
-      pedido[posicion] = registro;
+
+    if (sinTalla !== -1) {
+      avisar("Elige una talla para «" + productosTaller[sinTalla].nombre + "» antes de guardar.", true);
+      // Llevamos al usuario a la siguiente prenda
+      bootstrap.Carousel.getOrCreateInstance(carrusel).to(sinTalla);
+      return;
     }
+
+    //Guardar todas, si ya existia se reemplazan
+    const pedido = leerPedido();
+
+    productosTaller.forEach(function (p) {
+      const registro = crearRegistro(p);
+      const posicion = pedido.findIndex(function (item) {
+        return item.id === p.id;
+      });
+
+      if (posicion === -1) pedido.push(registro);
+      else pedido[posicion] = registro;
+    });
 
     try {
       localStorage.setItem("miPedido", JSON.stringify(pedido));
-      avisar("Producto guardado con éxito.", false);
+      avisar(
+        productosTaller.length === 1
+          ? "Producto guardado con éxito."
+          : productosTaller.length + " productos guardados con éxito.",
+        false,
+      );
 
-
-      botonGuardar.textContent = "Guardado con éxito";
-      botonGuardar.classList.add = ("btn-success");
-      botonGuardar.disabled = true;
-
-      if (btnIrCarrito) {
-        btnIrCarrito.disabled = false;
-      }
-
+      if (btnIrCarrito) btnIrCarrito.disabled = false;
     } catch (error) {
       avisar("No se pudo guardar: el almacenamiento está lleno.", true);
     }
   });
 
-  if (btnIrCarrito) {
+   if (btnIrCarrito) {
+
     btnIrCarrito.addEventListener("click", function () {
       const pedidoActual = leerPedido();
       if (!pedidoActual || pedidoActual.length === 0) {
@@ -1045,11 +1051,11 @@ document.addEventListener("DOMContentLoaded", function () {
         localStorage.setItem("redirigirDespuesDeLogin", "vista-carrito.html");
         window.location.href = "login.html";
       }
-    })
+    });
   }
 
   //  ARRANQUE
   renderizarCarrusel();
-
+    
 
 });
