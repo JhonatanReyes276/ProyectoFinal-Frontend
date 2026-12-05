@@ -617,20 +617,21 @@ p {
 
 /* ---------- Redes sociales ---------- */
 .social-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--soft-linen);
-  font-size: 1.5rem;
-  transition: all 0.3s ease;
+  font-size: 0.85rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-link i {
+  font-size: 1.15rem;
 }
 
 .social-link:hover {
-  transform: translateY(-4px);
-}
-
-#facebook:hover,
-#instagram:hover,
-#tiktok:hover {
   color: var(--tomato);
+  transform: translateY(-2px);
 }
 
 .back-top {
