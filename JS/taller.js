@@ -927,7 +927,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   //  GUARDAR EL PRODUCTO PERSONALIZADO
 
-  // Crea una foto pequena de la prenda para mostrarla despues en el pedido
+  // Crea una foto pequeña de la prenda para mostrarla despues en el pedido
   function crearMiniatura(canvas) {
     const mini = document.createElement("canvas");
     mini.width = 240;
@@ -941,7 +941,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return mini.toDataURL("image/jpeg", 0.7);
   }
 
-  // Lee los pedidos ya guardados (si hay algun problema, devuelve una lista vacia)
+  // Lee los pedidos ya guardados 
   function leerPedido() {
     try {
       return JSON.parse(localStorage.getItem("miPedido")) || [];
@@ -950,7 +950,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  const btnIrCarrito = document.getElementById("btn-ir-carrito");
+const btnIrCarrito = document.getElementById("btn-ir-carrito");
 
   // Arma el registro de una prenda 
   function crearRegistro(p) {
@@ -965,8 +965,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     return {
+    return {
       id: p.id,
       nombre: p.nombre,
+      precio: precioUnitario(p),
+      precioBase: Number(p.precio),
+      recargoDiseno: recargoDiseno(p),
       precio: precioUnitario(p),
       precioBase: Number(p.precio),
       recargoDiseno: recargoDiseno(p),
@@ -975,8 +979,15 @@ document.addEventListener("DOMContentLoaded", function () {
       color: p.color,
       diseno: p.diseno ? p.diseno.nombre : null,
       estiloDiseno: p.diseno ? p.diseno.estilo : null,
+      estiloDiseno: p.diseno ? p.diseno.estilo : null,
       ajustesDiseno: p.diseno
         ? {
+            cx: p.diseno.cx,
+            cy: p.diseno.cy,
+            ancho: p.diseno.ancho,
+            rot: p.diseno.rot,
+            espejo: p.diseno.espejo,
+          }
             cx: p.diseno.cx,
             cy: p.diseno.cy,
             ancho: p.diseno.ancho,
@@ -1024,7 +1035,14 @@ document.addEventListener("DOMContentLoaded", function () {
           : productosTaller.length + " productos guardados con éxito.",
         false,
       );
+      avisar(
+        productosTaller.length === 1
+          ? "Producto guardado con éxito."
+          : productosTaller.length + " productos guardados con éxito.",
+        false,
+      );
 
+      if (btnIrCarrito) btnIrCarrito.disabled = false;
       if (btnIrCarrito) btnIrCarrito.disabled = false;
     } catch (error) {
       avisar("No se pudo guardar: el almacenamiento está lleno.", true);
@@ -1036,17 +1054,21 @@ document.addEventListener("DOMContentLoaded", function () {
     btnIrCarrito.addEventListener("click", function () {
       const pedidoActual = leerPedido();
       if (!pedidoActual || pedidoActual.length === 0) {
+      if (!pedidoActual || pedidoActual.length === 0) {
         avisar("Guarda al menos un producto antes de ir al carrito.", true);
         return;
       }
 
       const usuarioActivo = localStorage.getItem("usuarioActivo");
       if (usuarioActivo) {
+      if (usuarioActivo) {
         window.location.href = "vista-carrito.html";
+      } else {
       } else {
         localStorage.setItem("redirigirDespuesDeLogin", "vista-carrito.html");
         window.location.href = "login.html";
       }
+    });
     });
   }
 

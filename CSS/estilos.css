@@ -7,7 +7,7 @@
   --white: #ffffff;
   --black: #000000;
   --fondo-imagen: #111214;
-  
+
 
 
   .color-verde {
@@ -887,18 +887,15 @@ p {
 
 .contenedor-panel {
   align-self: flex-start;
-  margin-top: 4rem; /* ajusta hasta que quede alineado con el carrusel */
+  margin-top: 4rem;
 }
 
-/* Solo en pantallas grandes (en el celular el panel va debajo y no hace falta) */
 @media (min-width: 992px) {
 
-  /* El panel se vuelve una columna con altura maxima */
   .panel-personalizacion {
     display: flex;
     flex-direction: column;
     max-height: calc(100vh - 220px);
-    /* ajusta este numero si lo quieres mas alto o mas bajo */
   }
 
   #opciones-producto {
@@ -1780,7 +1777,7 @@ p {
 .fondo-carrusel-personalizado {
   max-width: 600px;
   margin: 0 auto;
-  position: relative;          
+  position: relative;
   overflow: hidden;
   border-radius: 8px;
   background-color: #111214 !important;
@@ -1791,7 +1788,7 @@ p {
 .fondo-carrusel-personalizado .carousel-inner,
 .fondo-carrusel-personalizado .carousel-item {
   background-color: #111214 !important;
-  aspect-ratio: 1 / 1;        
+  aspect-ratio: 1 / 1;
 }
 
 .fondo-carrusel-personalizado .canvas-prenda,
@@ -1801,7 +1798,7 @@ p {
   height: 100%;
   max-width: 100%;
   max-height: none;
-  object-fit: cover;          
+  object-fit: cover;
   border-radius: 0;
   box-shadow: none;
 }
@@ -1811,6 +1808,7 @@ p {
   z-index: 5;
   opacity: 0.9;
 }
+
 .zona-carrusel h2 {
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
