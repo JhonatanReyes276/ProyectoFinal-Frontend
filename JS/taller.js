@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return Math.atan2(Math.sin(angulo), Math.cos(angulo));
   }
 
-  // Al girar, el diseno se pega a 0, 45, 90... grados cuando esta muy cerca
+  // Al girar, el diseño se pega a 0, 45, 90... grados cuando esta muy cerca
   function imantar(angulo) {
     const a = normalizar(angulo);
     const paso = Math.PI / 4;
@@ -166,12 +166,11 @@ document.addEventListener("DOMContentLoaded", function () {
     return Number(p.precio) + recargoDiseno(p);
   }
 
-  // ============================================================
+
   //  EFECTO BORDADO
   //  Toma la imagen del usuario y le da aspecto de hilo:
-  //  pocos colores, bordes limpios, puntadas y un poco de relieve.
   //  Se hace una sola vez al subir la imagen, no cada vez que se dibuja.
-  // ============================================================
+  
   function crearBordado(img) {
     // Achicamos la imagen si es muy grande, para que sea rapido
     const escala = Math.min(1, LADO_BORDADO / Math.max(img.width, img.height));
@@ -378,7 +377,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const m = medidas(p);
       const d = p.diseno;
 
-      // Si el estilo es bordado se usa la imagen con efecto de hilo; si no, la original
+      // Si el estilo es bordado se usa la imagen con efecto de hilo, si no, la original
       const fuente = (d.estilo === "bordado" && d.imgBordado) ? d.imgBordado : d.img;
 
       c.globalCompositeOperation = "source-atop";
@@ -397,9 +396,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // ============================================================
   //  MOVER CON EL MOUSE O EL DEDO: mover, cambiar tamano, girar y pellizcar
-  // ============================================================
 
   // Cambia la forma del cursor segun lo que haya debajo
   function actualizarCursor(canvas, p, punto) {
@@ -437,7 +434,7 @@ document.addEventListener("DOMContentLoaded", function () {
       canvas.setPointerCapture(e.pointerId);
       punteros.set(e.pointerId, punto);
 
-      // Con dos dedos: pellizco (cambia el tamano y gira a la vez)
+      // Con dos dedos: pellizco
       if (punteros.size === 2) {
         const dedos = Array.from(punteros.values());
         modo = "pellizco";
@@ -461,7 +458,7 @@ document.addEventListener("DOMContentLoaded", function () {
       } else {
         modo = "mover";
 
-        // Si se toca fuera del diseno, el diseno salta hasta ese punto
+        // Si se toca fuera del diseño, el diseño salta hasta ese punto
         if (zona === null) {
           d.cx = limitar(punto.x / canvas.width, 0, 1);
           d.cy = limitar(punto.y / canvas.height, 0, 1);
@@ -504,12 +501,12 @@ document.addEventListener("DOMContentLoaded", function () {
         d.cy = limitar((punto.y + inicio.dy) / H, 0, 1);
 
       } else if (modo === "escalar") {
-        // El diseno crece o se achica segun te alejes o te acerques a su centro
+        // El diseño crece o se achica segun te alejes o te acerques a su centro
         const dist = distancia(punto, { x: d.cx * W, y: d.cy * H });
         d.ancho = limitar(inicio.ancho * (dist / inicio.dist), ANCHO_MIN, ANCHO_MAX);
 
       } else if (modo === "rotar") {
-        // El circulo de girar esta arriba del diseno, por eso se suman 90 grados
+        // El circulo de girar esta arriba del diseño, por eso se suman 90 grados
         d.rot = imantar(Math.atan2(punto.y - d.cy * H, punto.x - d.cx * W) + Math.PI / 2);
       } else {
         return;
@@ -543,9 +540,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }, { passive: false });
   }
 
-  // ============================================================
-  //  PANEL DERECHO: tallas, colores y controles del diseno
-  // ============================================================
+  //  PANEL DERECHO: tallas, colores y controles del diseño
 
   // Dibuja los botones de talla
   function dibujarTallas(p) {
@@ -874,7 +869,7 @@ document.addEventListener("DOMContentLoaded", function () {
     dibujar(p);
   });
 
-  // Boton para mostrar u ocultar el marco punteado y los circulos
+  // Boton para mostrar o ocultar el marco punteado y los circulos
   alternarGuias.addEventListener("click", function () {
     const p = productosTaller[indiceActual];
     if (!p) return;
@@ -884,7 +879,7 @@ document.addEventListener("DOMContentLoaded", function () {
     dibujar(p);
   });
 
-  // Estilo del diseno: si usas un solo boton, alterna entre estampado y bordado...
+  // Estilo del diseño: si usas un solo boton, alterna entre estampado y bordado
   if (alternarBordado) {
     alternarBordado.addEventListener("click", function () {
       const p = productosTaller[indiceActual];
@@ -894,7 +889,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // o si usas dos botones, cada uno elige su estilo (data-estilo="estampado" o "bordado")
+  // o si usas dos botones, cada uno elige su estilo 
   chipsEstilo.forEach(function (chip) {
     chip.addEventListener("click", function () {
       cambiarEstilo(chip.dataset.estilo);
@@ -920,7 +915,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const p = productosTaller[indiceActual];
     if (!p) return;
 
-    // Minimo 1 y, si hay limite de stock, no pasarse de ese limite
+    // Minimo 1 y, si hay limite de stock no pasarse de ese limite
     let valor = parseInt(cantidadProducto.value, 10);
     if (isNaN(valor) || valor < 1) valor = 1;
     if (p.stock && valor > p.stock) valor = p.stock;
@@ -932,7 +927,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   //  GUARDAR EL PRODUCTO PERSONALIZADO
 
-  // Crea una foto pequena de la prenda para mostrarla despues en el pedido
+  // Crea una foto pequeña de la prenda para mostrarla despues en el pedido
   function crearMiniatura(canvas) {
     const mini = document.createElement("canvas");
     mini.width = 240;
@@ -946,7 +941,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return mini.toDataURL("image/jpeg", 0.7);
   }
 
-  // Lee los pedidos ya guardados (si hay algun problema, devuelve una lista vacia)
+  // Lee los pedidos ya guardados 
   function leerPedido() {
     try {
       return JSON.parse(localStorage.getItem("miPedido")) || [];
@@ -955,101 +950,109 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  const btnIrCarrito = document.getElementById("btn-ir-carrito");
+ const btnIrCarrito = document.getElementById("btn-ir-carrito");
 
-  botonGuardar.addEventListener("click", function () {
-    const p = productosTaller[indiceActual];
-    if (!p) return;
-
-    if (!p.talla) {
-      avisar("Elige una talla antes de guardar.", true);
-      return;
-    }
-
-    // La foto pequeña se toma sin el marco punteado para que quede limpia
+  // Arma el registro de una prenda 
+  function crearRegistro(p) {
     let vistaPrevia = "";
     try {
       dibujar(p, false);
       vistaPrevia = crearMiniatura(p.canvas);
     } catch (error) {
-      // Esto pasa si abres el HTML con doble clic en vez de usar un servidor
       console.warn("No se pudo crear la vista previa:", error);
     } finally {
       dibujar(p, true);
     }
 
-    const pedido = leerPedido();
-    const registro = {
+    return {
       id: p.id,
       nombre: p.nombre,
-      precio: precioUnitario(p),      // precio final por unidad (base + diseno)
-      precioBase: Number(p.precio),   // precio de la prenda sin diseno
-      recargoDiseno: recargoDiseno(p), // lo que se cobra extra por el diseno
+      precio: precioUnitario(p),
+      precioBase: Number(p.precio),
+      recargoDiseno: recargoDiseno(p),
       cantidad: p.cantidad,
       talla: p.talla,
       color: p.color,
       diseno: p.diseno ? p.diseno.nombre : null,
-      estiloDiseno: p.diseno ? p.diseno.estilo : null, // estampado o bordado
+      estiloDiseno: p.diseno ? p.diseno.estilo : null,
       ajustesDiseno: p.diseno
         ? {
-          cx: p.diseno.cx,
-          cy: p.diseno.cy,
-          ancho: p.diseno.ancho,
-          rot: p.diseno.rot,
-          espejo: p.diseno.espejo
-        }
+            cx: p.diseno.cx,
+            cy: p.diseno.cy,
+            ancho: p.diseno.ancho,
+            rot: p.diseno.rot,
+            espejo: p.diseno.espejo,
+          }
         : null,
-      vistaPrevia: vistaPrevia
+      vistaPrevia: vistaPrevia,
     };
+  }
 
-    // Si esa prenda ya estaba guardada, se reemplaza por la nueva version
-    const posicion = pedido.findIndex(function (item) {
-      return item.id === p.id;
+  // GUARDAR TODAS LAS PRENDAS
+  botonGuardar.addEventListener("click", function () {
+    if (productosTaller.length === 0) return;
+
+    // Validar que todas tengan talla
+    const sinTalla = productosTaller.findIndex(function (p) {
+      return !p.talla;
     });
-    if (posicion === -1) {
-      pedido.push(registro);
-    } else {
-      pedido[posicion] = registro;
+
+    if (sinTalla !== -1) {
+      avisar(
+        "Elige una talla para «" + productosTaller[sinTalla].nombre + "» antes de guardar.",
+        true,
+      );
+      bootstrap.Carousel.getOrCreateInstance(carrusel).to(sinTalla);
+      return;
     }
+
+    // Guardar todas si ya existían, se reemplazan
+    const pedido = leerPedido();
+
+    productosTaller.forEach(function (p) {
+      const registro = crearRegistro(p);
+      const posicion = pedido.findIndex(function (item) {
+        return item.id === p.id;
+      });
+
+      if (posicion === -1) pedido.push(registro);
+      else pedido[posicion] = registro;
+    });
 
     try {
       localStorage.setItem("miPedido", JSON.stringify(pedido));
-      avisar("Producto guardado con éxito.", false);
+      avisar(
+        productosTaller.length === 1
+          ? "Producto guardado con éxito."
+          : productosTaller.length + " productos guardados con éxito.",
+        false,
+      );
 
-
-      botonGuardar.textContent = "Guardado con éxito";
-      botonGuardar.classList.add = ("btn-success");
-      botonGuardar.disabled = true;
-
-      if(btnIrCarrito){
-        btnIrCarrito.disabled = false;
-      }
-
+      if (btnIrCarrito) btnIrCarrito.disabled = false;
     } catch (error) {
       avisar("No se pudo guardar: el almacenamiento está lleno.", true);
     }
   });
 
-    if(btnIrCarrito){
-    btnIrCarrito.addEventListener("click", function(){
+  // CONFIRMAR PEDIDO 
+  if (btnIrCarrito) {
+    btnIrCarrito.addEventListener("click", function () {
       const pedidoActual = leerPedido();
-      if(!pedidoActual || pedidoActual.length === 0){
+      if (!pedidoActual || pedidoActual.length === 0) {
         avisar("Guarda al menos un producto antes de ir al carrito.", true);
         return;
       }
 
       const usuarioActivo = localStorage.getItem("usuarioActivo");
-      if(usuarioActivo){
+      if (usuarioActivo) {
         window.location.href = "vista-carrito.html";
-      }else{
+      } else {
         localStorage.setItem("redirigirDespuesDeLogin", "vista-carrito.html");
         window.location.href = "login.html";
       }
-    })
+    });
   }
 
   //  ARRANQUE
   renderizarCarrusel();
-    
-
 });

@@ -11,12 +11,18 @@ const mapaColores = {
 const IMAGEN_GENERICA =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23dee2e6'/%3E%3Cpath d='M30 68l14-18 10 12 8-10 14 16H30z' fill='%23adb5bd'/%3E%3Ccircle cx='38' cy='38' r='6' fill='%23adb5bd'/%3E%3C/svg%3E";
 
+function resolverRutaImagen(imagen, prefijo = "../../") {
+  if (!imagen) return IMAGEN_GENERICA;
+  if (imagen.startsWith("data:") || imagen.startsWith("http")) return imagen;
+  return `${prefijo}${imagen}`;
+}
+
 const tablaBody = document.getElementById("cuerpo-tabla");
 
 function generarHTMLTooltip(variantesStock) {
   const agrupado = {};
 
-  variantesStock.forEach((v) => {
+  (variantesStock || []).forEach((v) => {
     if (!agrupado[v.color]) agrupado[v.color] = [];
     agrupado[v.color].push(`${v.talla}: ${v.cantidad}`);
   });
@@ -54,11 +60,7 @@ function renderizarTabla(lista) {
         : "";
     const textoResumen = `${tallasProd.length} ${tallasProd.length === 1 ? "talla" : "tallas"} · ${coloresProd.length} ${coloresProd.length === 1 ? "color" : "colores"}`;
 
-    const rutaImg = !producto.imagen
-      ? IMAGEN_GENERICA
-      : producto.imagen.startsWith("data:")
-        ? producto.imagen
-        : `../../${producto.imagen}`;
+    const rutaImg = resolverRutaImagen(producto.imagen);
 
     fila.innerHTML = `
       <th class="text-center align-middle">${index + 1}</th>
@@ -68,7 +70,13 @@ function renderizarTabla(lista) {
       <td class="align-middle fw-semibold">${producto.nombre}</td>
       <td class="align-middle fw-bold" style="color: var(--tomato);">$${producto.precio.toLocaleString("es-CO")}</td>
       <td class="align-middle">
-        <span class="badge bg-secondary p-2">${producto.stock}</span>
+        <span class="badge bg-secondary p-2" 
+              style="cursor: pointer;"
+              data-bs-toggle="tooltip" 
+              data-bs-html="true" 
+              data-bs-title="${generarHTMLTooltip(producto.variantesStock)}">
+          ${producto.stock} <i class="bi bi-info-circle ms-1"></i>
+        </span>
       </td>
       <td class="align-middle">
         <div class="d-flex flex-column gap-1">
@@ -118,11 +126,11 @@ const selectTalla = document.querySelector("#filtroTalla");
 const selectColor = document.querySelector("#filtroColor");
 
 const quitarTildes = (str) => {
-  // (str) hace referencia a string la palabra que entra
-  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); // normalize("NFD") separa la letra de la tilde ej: entra (café) sale (cafe´) cambia (.replace()) todas las tildes, diéresis o sombreritos ([\u0300-\u036f]) por nada ("")
+  // normalize("NFD") separa la letra de la tilde (café -> cafe´) y replace quita las tildes
+  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 };
 
-// guardamos en una array un objeto que contiene todos los datos de las filas (columnas) que necesitamos para filtrar
+// guardamos en un array los datos de las filas que necesitamos para filtrar
 let datosTabla = [];
 let fuse = null;
 
@@ -133,7 +141,7 @@ function prepararFiltros() {
   datosTabla = Array.from(filas).map((fila, index) => {
     const celdas = fila.querySelectorAll("td");
 
-    // celdas: [0] miniatura, [1] nombre, [2] precio, [3] stock, [4] variantes, [5] acciones
+    // celdas: [0] miniatura, [1] nombre, [2] precio, [3] stock, [4] variantes, [5] detalle, [6] acciones
     const arrayTallas = (fila.dataset.tallas || "")
       .split(",")
       .filter(Boolean)
@@ -356,9 +364,9 @@ async function guardarProducto(e) {
   const coloresSeleccionados = obtenerColoresSeleccionados();
   const tallasSeleccionadas = obtenerTallasSeleccionadas();
 
-  //inicializar el array de variantes que guardara un objeto para las diferentes variantes ej: {color: azul talla: XL cantidad: 20}
+  // array de variantes, ej: {color: azul, talla: XL, cantidad: 20}
   let variantesStockSeleccionadas = [];
-  //stock total es la suma de stock para X producto ejemplo: camiseta oversize: cantidad 30 {color:azul talla: M cantidad:10} {color:azul talla: XL cantidad:10} {color:rojo talla: S cantidad:10}
+  // stock total = suma del stock de todas las variantes
   let stockTotalCalculado = 0;
   const inputsVariantes = document.querySelectorAll(".input-stock-variante");
 
@@ -373,7 +381,7 @@ async function guardarProducto(e) {
     }
   });
 
-  // validar que los campos no esten vacios
+  // validar que los campos no estén vacíos
   if (
     !nombre ||
     isNaN(precio) ||
@@ -393,7 +401,6 @@ async function guardarProducto(e) {
 
   const inputImagen = document.getElementById("imagen");
   let rutaImagen = null;
-  // Este código genera un icono de imagen genérica gris directamente en el navegador
 
   if (inputImagen.files && inputImagen.files.length > 0) {
     try {
@@ -407,11 +414,10 @@ async function guardarProducto(e) {
   }
 
   if (productoIdEnEdicion !== null) {
-    //UPDATE
+    // UPDATE
     const index = productos.findIndex((p) => p.id === productoIdEnEdicion);
 
     if (index !== -1) {
-      // Actualizamos los datos del producto
       productos[index].nombre = nombre;
       if (categoria && tallas[categoria.value]) {
         productos[index].categoria = categoria.value;
@@ -432,7 +438,7 @@ async function guardarProducto(e) {
 
     localStorage.setItem("misProductos_v4", JSON.stringify(productos));
 
-    //limpiar el form despues de actualizar para poder crear si se desea
+    // limpiar el form después de actualizar para poder crear si se desea
     productoIdEnEdicion = null;
     const btnSubmit = document.querySelector(
       "#formulario-producto input[type='submit']",
@@ -444,13 +450,12 @@ async function guardarProducto(e) {
     mostrarTallas([]);
     mostrarPreviewImagen(null);
   } else {
-    //CREAR
+    // CREAR
 
-    // crear ID consecutivo
+    // ID consecutivo: busca el ID más alto y le suma 1 (si está vacía, empieza en 1)
     const nuevoId =
-      productos.length > 0 ? Math.max(...productos.map((p) => p.id)) + 1 : 1; // busca el ID más alto y le suma 1, si la lista esta vacia, empieza en 1
+      productos.length > 0 ? Math.max(...productos.map((p) => p.id)) + 1 : 1;
 
-    // crear objeto
     const nuevoProducto = {
       id: nuevoId,
       nombre: nombre,
@@ -463,10 +468,8 @@ async function guardarProducto(e) {
       variantesStock: variantesStockSeleccionadas,
     };
 
-    // agregar al array
     productos.push(nuevoProducto);
 
-    // actualizar el local storage
     localStorage.setItem("misProductos_v4", JSON.stringify(productos));
 
     formularioProducto.reset();
@@ -482,7 +485,7 @@ async function guardarProducto(e) {
     bootstrap.Modal.getOrCreateInstance(modalProductoEl).hide();
   }
 
-  // actualizar el "canva" dom
+  // actualizar el DOM
   renderizarTabla(productos);
 }
 
@@ -503,7 +506,7 @@ function actualizarInputsDeStock() {
   const coloresArray = obtenerColoresSeleccionados();
   const tallasArray = obtenerTallasSeleccionadas();
 
-  // Si falta alguno, mostrar el mensaje de ayuda con color blanco forzado (!important)
+  // Si falta alguno, mostrar el mensaje de ayuda
   if (coloresArray.length === 0 || tallasArray.length === 0) {
     contenedorVariantes.innerHTML =
       '<span style="color: #ffffff !important; font-size: 14px;">Selecciona tallas y colores para asignar el stock.</span>';
@@ -518,11 +521,9 @@ function actualizarInputsDeStock() {
       valoresPrevios[clave] = input.value;
     });
 
-  contenedorVariantes.innerHTML = "";
-
   let htmlVariantes = "";
 
-  // generar los inputs por cada combinacion de talla y color
+  // generar los inputs por cada combinación de talla y color
   coloresArray.forEach((color) => {
     tallasArray.forEach((talla) => {
       const clave = `${normalizar(color)}__${normalizar(talla)}`;
@@ -544,7 +545,7 @@ function actualizarInputsDeStock() {
   contenedorVariantes.innerHTML = htmlVariantes;
 }
 
-// variable "bandera" para saber si se esta creando o actualizando
+// variable "bandera" para saber si se está creando o actualizando
 let productoIdEnEdicion = null;
 
 const normalizar = (texto) => quitarTildes(String(texto).trim().toLowerCase());
@@ -610,7 +611,7 @@ function editarProducto(id) {
 
   mostrarTallas(producto.tallas || []);
 
-  // llenamos el stock guardado (sin setTimeout: los inputs ya existen)
+  // llenamos el stock guardado (los inputs ya existen)
   const variantes = producto.variantesStock || [];
   document.querySelectorAll(".input-stock-variante").forEach((input) => {
     const variante = variantes.find(
@@ -621,12 +622,9 @@ function editarProducto(id) {
     input.value = variante ? variante.cantidad : 0;
   });
 
-  const rutaImg = !producto.imagen
-    ? null
-    : producto.imagen.startsWith("data:")
-      ? producto.imagen
-      : `../../${producto.imagen}`;
-  mostrarPreviewImagen(rutaImg);
+  mostrarPreviewImagen(
+    producto.imagen ? resolverRutaImagen(producto.imagen) : null,
+  );
 
   // el submit es un <input>, así que se cambia su value
   const btnSubmit = document.querySelector(
