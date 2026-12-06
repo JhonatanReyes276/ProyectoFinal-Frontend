@@ -869,7 +869,7 @@ document.addEventListener("DOMContentLoaded", function () {
     dibujar(p);
   });
 
-  // Boton para mostrar u ocultar el marco punteado y los circulos
+  // Boton para mostrar o ocultar el marco punteado y los circulos
   alternarGuias.addEventListener("click", function () {
     const p = productosTaller[indiceActual];
     if (!p) return;
@@ -879,7 +879,7 @@ document.addEventListener("DOMContentLoaded", function () {
     dibujar(p);
   });
 
-  // Estilo del diseno: si usas un solo boton, alterna entre estampado y bordado...
+  // Estilo del diseño: si usas un solo boton, alterna entre estampado y bordado
   if (alternarBordado) {
     alternarBordado.addEventListener("click", function () {
       const p = productosTaller[indiceActual];
@@ -889,7 +889,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // o si usas dos botones, cada uno elige su estilo (data-estilo="estampado" o "bordado")
+  // o si usas dos botones, cada uno elige su estilo 
   chipsEstilo.forEach(function (chip) {
     chip.addEventListener("click", function () {
       cambiarEstilo(chip.dataset.estilo);
@@ -915,7 +915,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const p = productosTaller[indiceActual];
     if (!p) return;
 
-    // Minimo 1 y, si hay limite de stock, no pasarse de ese limite
+    // Minimo 1 y, si hay limite de stock no pasarse de ese limite
     let valor = parseInt(cantidadProducto.value, 10);
     if (isNaN(valor) || valor < 1) valor = 1;
     if (p.stock && valor > p.stock) valor = p.stock;
@@ -950,7 +950,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-const btnIrCarrito = document.getElementById("btn-ir-carrito");
+ const btnIrCarrito = document.getElementById("btn-ir-carrito");
 
   // Arma el registro de una prenda 
   function crearRegistro(p) {
@@ -965,12 +965,8 @@ const btnIrCarrito = document.getElementById("btn-ir-carrito");
     }
 
     return {
-    return {
       id: p.id,
       nombre: p.nombre,
-      precio: precioUnitario(p),
-      precioBase: Number(p.precio),
-      recargoDiseno: recargoDiseno(p),
       precio: precioUnitario(p),
       precioBase: Number(p.precio),
       recargoDiseno: recargoDiseno(p),
@@ -979,15 +975,8 @@ const btnIrCarrito = document.getElementById("btn-ir-carrito");
       color: p.color,
       diseno: p.diseno ? p.diseno.nombre : null,
       estiloDiseno: p.diseno ? p.diseno.estilo : null,
-      estiloDiseno: p.diseno ? p.diseno.estilo : null,
       ajustesDiseno: p.diseno
         ? {
-            cx: p.diseno.cx,
-            cy: p.diseno.cy,
-            ancho: p.diseno.ancho,
-            rot: p.diseno.rot,
-            espejo: p.diseno.espejo,
-          }
             cx: p.diseno.cx,
             cy: p.diseno.cy,
             ancho: p.diseno.ancho,
@@ -1003,18 +992,21 @@ const btnIrCarrito = document.getElementById("btn-ir-carrito");
   botonGuardar.addEventListener("click", function () {
     if (productosTaller.length === 0) return;
 
-    //  Validar que todas tengan talla
+    // Validar que todas tengan talla
     const sinTalla = productosTaller.findIndex(function (p) {
       return !p.talla;
     });
 
     if (sinTalla !== -1) {
-      avisar("Elige una talla para «" + productosTaller[sinTalla].nombre + "» antes de guardar.", true);
+      avisar(
+        "Elige una talla para «" + productosTaller[sinTalla].nombre + "» antes de guardar.",
+        true,
+      );
       bootstrap.Carousel.getOrCreateInstance(carrusel).to(sinTalla);
       return;
     }
 
-    // Guardar todas y si ya existian, se remplazan
+    // Guardar todas si ya existían, se reemplazan
     const pedido = leerPedido();
 
     productosTaller.forEach(function (p) {
@@ -1035,14 +1027,7 @@ const btnIrCarrito = document.getElementById("btn-ir-carrito");
           : productosTaller.length + " productos guardados con éxito.",
         false,
       );
-      avisar(
-        productosTaller.length === 1
-          ? "Producto guardado con éxito."
-          : productosTaller.length + " productos guardados con éxito.",
-        false,
-      );
 
-      if (btnIrCarrito) btnIrCarrito.disabled = false;
       if (btnIrCarrito) btnIrCarrito.disabled = false;
     } catch (error) {
       avisar("No se pudo guardar: el almacenamiento está lleno.", true);
@@ -1054,24 +1039,20 @@ const btnIrCarrito = document.getElementById("btn-ir-carrito");
     btnIrCarrito.addEventListener("click", function () {
       const pedidoActual = leerPedido();
       if (!pedidoActual || pedidoActual.length === 0) {
-      if (!pedidoActual || pedidoActual.length === 0) {
         avisar("Guarda al menos un producto antes de ir al carrito.", true);
         return;
       }
 
       const usuarioActivo = localStorage.getItem("usuarioActivo");
       if (usuarioActivo) {
-      if (usuarioActivo) {
         window.location.href = "vista-carrito.html";
-      } else {
       } else {
         localStorage.setItem("redirigirDespuesDeLogin", "vista-carrito.html");
         window.location.href = "login.html";
       }
     });
-    });
   }
 
+  //  ARRANQUE
   renderizarCarrusel();
-    
 });
