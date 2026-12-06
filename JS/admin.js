@@ -11,6 +11,12 @@ const mapaColores = {
 const IMAGEN_GENERICA =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23dee2e6'/%3E%3Cpath d='M30 68l14-18 10 12 8-10 14 16H30z' fill='%23adb5bd'/%3E%3Ccircle cx='38' cy='38' r='6' fill='%23adb5bd'/%3E%3C/svg%3E";
 
+  function resolverRutaImagen(imagen, prefijo = "../../") {
+  if (!imagen) return IMAGEN_GENERICA;
+  if (imagen.startsWith("data:") || imagen.startsWith("http")) return imagen;
+  return `${prefijo}${imagen}`;
+}
+
 const tablaBody = document.getElementById("cuerpo-tabla");
 
 function generarHTMLTooltip(variantesStock) {
@@ -54,11 +60,7 @@ function renderizarTabla(lista) {
         : "";
     const textoResumen = `${tallasProd.length} ${tallasProd.length === 1 ? "talla" : "tallas"} · ${coloresProd.length} ${coloresProd.length === 1 ? "color" : "colores"}`;
 
-    const rutaImg = !producto.imagen
-      ? IMAGEN_GENERICA
-      : producto.imagen.startsWith("data:")
-        ? producto.imagen
-        : `../../${producto.imagen}`;
+    const rutaImg = resolverRutaImagen(producto.imagen);
 
     fila.innerHTML = `
       <th class="text-center align-middle">${index + 1}</th>
@@ -621,12 +623,9 @@ function editarProducto(id) {
     input.value = variante ? variante.cantidad : 0;
   });
 
-  const rutaImg = !producto.imagen
-    ? null
-    : producto.imagen.startsWith("data:")
-      ? producto.imagen
-      : `../../${producto.imagen}`;
-  mostrarPreviewImagen(rutaImg);
+  mostrarPreviewImagen(
+  producto.imagen ? resolverRutaImagen(producto.imagen) : null,
+);
 
   // el submit es un <input>, así que se cambia su value
   const btnSubmit = document.querySelector(
