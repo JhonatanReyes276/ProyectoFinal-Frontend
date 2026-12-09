@@ -22,15 +22,15 @@ if (btnGoToLogin && movingPage) {
 const inputs = document.querySelectorAll('form input');
 
 inputs.forEach(input => {
-
+    
     input.addEventListener('input', () => {
-
+      
         if (input.checkValidity()) {
             input.classList.remove('is-invalid');
-            input.classList.add('is-valid'); // Pone el borde verde de Bootstrap
+            input.classList.add('is-valid'); 
         } else {
             input.classList.remove('is-valid');
-            input.classList.add('is-invalid'); // Pone el borde rojo de Bootstrap
+            input.classList.add('is-invalid'); 
         }
     });
 });
@@ -53,16 +53,16 @@ function alIniciarSesionCorrectamente (datosUsuario){
 
 const registroForm = document.getElementById('registroForm');
 
-if (registroForm) {
-    registroForm.addEventListener('submit', (e) => {
+if(registroForm){
+    registroForm.addEventListener('submit', (e) =>{
         e.preventDefault();
 
         const inputs = registroForm.querySelectorAll('input');
-        const nombre = inputs[0].value.trim();
+        const nombre =inputs[0].value.trim();
         const correo = inputs[1].value.trim();
         const contraseña = inputs[2].value.trim();
 
-        const nuevoUsuario = {
+        const nuevoUsuario= {
             nombre: nombre,
             correo: correo,
             password: contraseña
@@ -99,7 +99,7 @@ if (loginForm) {
 
         const usuariosGuardados = JSON.parse(localStorage.getItem('usuariosProyecto')) || [];
 
-
+        
         const usuarioValido = usuariosGuardados.find(
             user => user.correo === correoIngresado && user.password === passwordIngresada
         );
@@ -108,7 +108,7 @@ if (loginForm) {
             // aqui Guardamos la sesión activa para que otras páginas del proyecto sepan quién entró
             localStorage.setItem('usuarioActivo', JSON.stringify(usuarioValido));
             alert(` ¡Bienvenido de nuevo, ${usuarioValido.nombre}!`);
-
+            
         } else {
             alert('❌ Correo o contraseña incorrectos. Verifica tus datos o regístrate.');
         }

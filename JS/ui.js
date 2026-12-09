@@ -2,8 +2,18 @@ import { usuarioActual, cerrarSesion } from './sesion.js';
 
 const NOMBRES_DE_ROL = { CLIENTE: 'Cliente', ADMIN: 'Admin'};
 
+
+function obtenerBaseRaiz() {
+    const ruta = location.pathname.toLowerCase();
+    if (ruta.includes('/html/admin/')) return '../../';
+    if (ruta.includes('/html/')) return '../';
+    return '';
+}
+
 export function prepararEncabezado() {
     const usuario = usuarioActual();
+    const base = obtenerBaseRaiz();
+    
     document.querySelectorAll('[data-ver]').forEach(elemento => {
         const regla = elemento.dataset.ver;
         let visible = true;
@@ -15,7 +25,8 @@ export function prepararEncabezado() {
 
     const pagina = location.pathname.split('/').pop() || 'index.html';
     document.querySelectorAll('.menu a').forEach(enlace => {
-        if (enlace.getAttribute('href') === pagina) enlace.setAttribute('aria-current', 'page');
+         const hrefArchivo = enlace.getAttribute('href')?.split('/').pop();
+        if (hrefArchivo === pagina)  enlace.setAttribute('aria-current', 'page');
     });
 
     const quien = document.querySelector('#quien');
@@ -36,9 +47,10 @@ export function prepararEncabezado() {
 
 export function exigirRol(...roles) {
     const usuario = usuarioActual();
+    const base = obtenerBaseRaiz();
     if (!usuario) {
         const volver = encodeURIComponent(location.pathname.split('/').pop());
-        location.href = `ingresar.html?volver=${volver}`;
+        location.href =  `${base}HTML/login.html?volver=${volver}`;
         return false;
     }
     if (roles.length && !roles.includes(usuario.rol)) {
@@ -46,7 +58,7 @@ export function exigirRol(...roles) {
             <section class="aviso-pagina">
                 <h1>Esta sección no es para tu cuenta</h1>
                 <p>Ingresaste como ${NOMBRES_DE_ROL[usuario.rol]}. Si necesitas otro permiso, pídeselo al equipo de Blank Space.</p>
-                <a class="boton" href="index.html">Ver inicio</a>
+                <a class="boton" href="${base}HTML/index.html">Ver inicio</a>
             </section>`;
         return false;
     }
