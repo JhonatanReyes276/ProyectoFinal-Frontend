@@ -1,4 +1,4 @@
-// exclusico Login
+// exclusivo Login
 
 // 1. LÓGICA DE GIRO 
 // ==========================================
@@ -27,10 +27,10 @@ inputs.forEach(input => {
       
         if (input.checkValidity()) {
             input.classList.remove('is-invalid');
-            input.classList.add('is-valid'); // Pone el borde verde de Bootstrap
+            input.classList.add('is-valid'); 
         } else {
             input.classList.remove('is-valid');
-            input.classList.add('is-invalid'); // Pone el borde rojo de Bootstrap
+            input.classList.add('is-invalid'); 
         }
     });
 });
@@ -57,7 +57,7 @@ if(registroForm){
 
         let usuariosGuardados = JSON.parse(localStorage.getItem('usuarioProyecto')) || [];
 
-        const existe = usuarioGuardados.some(user => user.correo === correo);
+        const existe = usuariosGuardados.some(user => user.correo === correo);
         if (existe){
             alert ('Este correo ya existe, intenta iniciar sesion');
             return;

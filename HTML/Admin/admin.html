@@ -96,11 +96,11 @@
             <li class="nav-item">
               <a class="nav-link" href="../contacto.html">Contacto</a>
             </li>
-            <li class="nav-item"><a class="nav-link" href="#">Catálogo</a></li>
+            <li class="nav-item"><a class="nav-link" href="../catalogo.html">Catálogo</a></li>
             <li class="nav-item">
               <a class="nav-link" href="#">¿Cómo funciona?</a>
             </li>
-            <li class="nav-item"><a class="nav-link" href="#">Taller 3D</a></li>
+            <li class="nav-item"><a class="nav-link" href="../taller.html">Taller 3D</a></li>
             <li class="nav-item">
               <a class="nav-link" href="admin.html">Admin</a>
             </li>
@@ -170,10 +170,13 @@
                 <option>Café</option>
               </select>
             </div>
-
             <div class="col-12">
-              <label for="stock" class="form-label">Stock</label>
-              <input type="number" class="form-control" id="stock" />
+              <label class="form-label">Stock por Variante</label>
+              <div
+                id="contenedor-variantes"
+                class="d-flex flex-column gap-2 p-3 border rounded bg-dark text-light">
+                <span class="text-muted small">Selecciona tallas y colores para asignar el stock.</span>
+              </div>
             </div>
             <div class="col-12">
               <label for="imagen" class="form-label">Subir imagen</label>
@@ -343,12 +346,14 @@
         </div>
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
       crossorigin="anonymous"
     ></script>
-    <script src="../../JS/script.js" defer></script>
+    <script src="../../JS/datos.js" defer></script>
+    <script src="../../JS/admin.js" defer></script>
   </body>
 </html>
