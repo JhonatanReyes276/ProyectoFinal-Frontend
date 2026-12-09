@@ -1,3 +1,11 @@
+const IMAGEN_GENERICA =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23dee2e6'/%3E%3Cpath d='M30 68l14-18 10 12 8-10 14 16H30z' fill='%23adb5bd'/%3E%3Ccircle cx='38' cy='38' r='6' fill='%23adb5bd'/%3E%3C/svg%3E";
+
+function resolverRutaImagen(imagen, prefijo = "../") {
+  if (!imagen) return IMAGEN_GENERICA;
+  if (imagen.startsWith("data:") || imagen.startsWith("http")) return imagen;
+  return `${prefijo}${imagen}`;
+}
 
 document.addEventListener("DOMContentLoaded", function () {
   const listaProductos = document.getElementById("listaProductos");
@@ -120,9 +128,7 @@ function renderizarCatalogo(lista) {
     const div = document.createElement("div");
     div.className = "col-6 col-md-4 col-lg-3";
 
-    const rutaImg = producto.imagen.startsWith("data:")
-      ? producto.imagen
-      : `../${producto.imagen}`;
+    const rutaImg = resolverRutaImagen(producto.imagen);
 
     div.innerHTML = `
       <article class="producto" data-id="${producto.id}">
@@ -231,7 +237,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       html += `
         <li class="item-lista">
-          <img src="../${p.imagen}" alt="${p.nombre}" />
+          <img src="${resolverRutaImagen(p.imagen)}" alt="${p.nombre}" />
           <div class="item-datos">
             <p class="item-nombre">${p.nombre}</p>
             <p class="item-precio">$${subtotal.toLocaleString("es-CO")}</p>

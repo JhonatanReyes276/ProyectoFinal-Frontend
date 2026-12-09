@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="badge">
+      <rect width="64" height="64" rx="14" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#badge)">
+    <!-- Split high-contrast streetwear badge -->
+    <rect x="0" y="0" width="32" height="64" fill="#181a1f" />
+    <rect x="32" y="0" width="32" height="64" fill="#ff6b4a" />
+
+    <!-- Bold geometric B (white on dark) -->
+    <path
+      fill="#ffffff"
+      fill-rule="evenodd"
+      d="M5 13 H18 C23.2 13 26 16.2 26 21.2 C26 24.8 24 27.6 21 28.8 C24.6 29.9 27 33.1 27 37.6 C27 45.6 23.4 51 18 51 H5 Z
+         M12 19.5 V27 H17.2 C19.1 27 20.2 25.6 20.2 23.2 C20.2 20.9 19.1 19.5 17.2 19.5 Z
+         M12 33.5 V44.5 H17.6 C19.8 44.5 21 42.6 21 39 C21 35.4 19.8 33.5 17.6 33.5 Z"
+    />
+
+    <!-- Bold geometric S (dark on coral for maximum contrast) -->
+    <path
+      fill="none"
+      stroke="#181a1f"
+      stroke-width="7.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M55.2 21.4 C55.2 17.6 52 16.2 48.2 16.2 C43.8 16.2 40.8 18.2 40.8 21.6 C40.8 25.4 43.6 27.4 48.5 29.2 C53.8 31 56.2 33.4 56.2 38.4 C56.2 44.4 52.4 47.4 47.6 47.4 C43 47.4 40 45.2 39.6 41.2"
+    />
+  </g>
+</svg>

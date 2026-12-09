@@ -1,294 +1,553 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Taller 3D | Blank Space</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap"
-        rel="stylesheet">
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
 
-    <link rel="stylesheet" href="../CSS/estilos.css">
-</head>
+    <link rel="stylesheet" href="../CSS/estilos.css" />
+  </head>
 
-<body id="inicio" class="d-flex flex-column min-vh-100">
-
+  <body id="inicio" class="d-flex flex-column min-vh-100">
     <!-- ==================== NAVBAR ==================== -->
-    <nav class="navbar navbar-expand-md navbar-bs py-3">
-        <div class="container d-flex justify-content-between align-items-center">
-            <a class="navbar-brand d-flex align-items-center" href="../index.html">
-                <span class="logo">BS</span>
-                <span class="marca">BLANK SPACE</span>
-            </a>
+    <nav class="navbar navbar-expand-md navbar-bs py-3 sticky-top">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a class="navbar-brand d-flex align-items-center" href="../index.html">
+          <span class="logo">BS</span>
+          <span class="marca">BLANK SPACE</span>
+        </a>
 
-            <div class="d-flex align-items-center ms-auto gap-3 d-md-none">
-                <button class="navbar-toggler border-0 p-0" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-                    <i class="bi bi-list text-white fs-3"></i>
-                </button>
+        <div class="d-flex align-items-center ms-auto gap-3 d-md-none">
+          <button
+            class="navbar-toggler border-0 p-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu"
+            aria-controls="menu"
+            aria-expanded="false"
+            aria-label="Abrir menú"
+          >
+            <i class="bi bi-list text-white fs-3"></i>
+          </button>
 
-                <a href="vista-carrito.html" class="carrito text-decoration-none d-flex align-items-center">
-                    <i class="bi bi-cart3 fs-4"></i><span class="badge"></span>
-                </a>
-            </div>
-
-            <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="sobre-nosotros.html">Sobre nosotros</a></li>
-                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
-                    <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">¿Cómo funciona?</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="taller.html">Taller 3D</a></li>
-                    <li class="nav-item"><a class="nav-link" href="Admin/admin.html">Admin</a></li>
-                </ul>
-
-                <a href="vista-carrito.html" class="carrito text-decoration-none d-none d-md-flex align-items-center">
-                    <i class="bi bi-cart3 fs-4"></i><span class="badge"></span>
-                </a>
-            </div>
+          <a
+            href="vista-carrito.html"
+            class="carrito text-decoration-none d-flex align-items-center"
+          >
+            <i class="bi bi-cart3 fs-4"></i><span class="badge"></span>
+          </a>
         </div>
+
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="sobre-nosotros.html">Sobre nosotros</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contacto.html">Contacto</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="catalogo.html">Catálogo</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="taller.html">Taller 2D</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Admin/admin.html">Admin</a>
+            </li>
+          </ul>
+
+          <a
+            href="vista-carrito.html"
+            class="carrito text-decoration-none d-none d-md-flex align-items-center"
+          >
+            <i class="bi bi-cart3 fs-4"></i><span class="badge"></span>
+          </a>
+        </div>
+      </div>
     </nav>
 
     <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
     <main class="container my-5 flex-grow-1">
+      <section class="text-center mb-5">
+        <h1 class="titulo-catalogo">Taller de personalización</h1>
+        <div class="linea-decorativa"></div>
+        <p class="subtitulo-catalogo">
+          Personaliza tus prendas y crea diseños únicos.
+        </p>
+      </section>
 
-        <section class="text-center mb-5">
-            <h1 class="titulo-catalogo">Taller de personalización</h1>
-            <div class="linea-decorativa"></div>
-            <p class="subtitulo-catalogo">
-                Personaliza tus prendas y crea diseños únicos.
-            </p>
-        </section>
+      <!-- AREA DE PERSONALIZACION -->
+      <section class="row g-4">
+        <!-- COLUMNA IZQUIERDA: CARRUSEL -->
+        <div class="col-12 col-lg-7">
+          <div class="zona-carrusel">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h2>Mis productos</h2>
+            </div>
 
-        <!-- TOTAL -->
-        <div class="d-flex justify-content-end align-items-center gap-3 mt-4">
-            <span>Total:</span>
-            <span id="totalLista" class="text-dark">$0</span>
+            <!-- Mensaje cuando no hay productos en la lista -->
+            <div id="listaVacia" class="text-center py-5 d-none">
+              <h3>Aún no tienes productos</h3>
+              <p>
+                Agrega prendas desde el catálogo para comenzar a personalizarlas
+              </p>
+              <a href="catalogo.html" class="btn btn-outline-dark btn-sm mt-2"
+                >Ir al catálogo</a
+              >
+            </div>
+
+            <!-- En el celular arrastrar mueve el diseno y no cambia de producto -->
+            <div
+              id="carruselProductos"
+              class="carousel slide d-none"
+              data-bs-touch="false"
+            >
+              <div
+                class="carousel-inner fondo-carrusel-personalizado p-4 rounded text-white shadow"
+                id="contenedor-productos"
+              >
+                <!-- El JS dibuja aca un canvas por cada prenda -->
+              </div>
+
+              <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#carruselProductos"
+                data-bs-slide="prev"
+                style="width: 8%"
+              >
+                <span
+                  class="carousel-control-prev-icon"
+                  aria-hidden="true"
+                  style="filter: brightness(0)"
+                ></span>
+                <span class="visually-hidden">Anterior</span>
+              </button>
+              <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#carruselProductos"
+                data-bs-slide="next"
+                style="width: 8%"
+              >
+                <span
+                  class="carousel-control-next-icon"
+                  aria-hidden="true"
+                  style="filter: brightness(0)"
+                ></span>
+                <span class="visually-hidden">Siguiente</span>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <!-- AREA DE PERSONALIZACIÓN -->
-        <section class="row g-4">
+        <!-- COLUMNA DERECHA: PERSONALIZACION -->
+        <div class="contenedor-panel col-12 col-lg-5 text-light p-4 rounded-3">
+          <div class="panel-personalizacion">
+            <h2>Personaliza tu prenda</h2>
 
-            <!-- COLUMNA IZQUIERDA: CARRUSEL -->
-            <div class="col-12 col-lg-7">
-                <div class="zona-carrusel">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h2>Mis productos</h2>
-                    </div>
+            <!-- OPCIONES DE PERSONALIZACION -->
+            <div id="opciones-producto" class="d-none">
+              <div class="informacion-producto mb-4">
+                <h3 id="nombre-producto"></h3>
+                <!-- El JS muestra aca el precio y, si hay diseño, el desglose del recargo -->
+                <p id="precio-producto"></p>
+              </div>
 
-                    <!-- Mensaje cuando no hay productos en la lista -->
-                    <div id="listaVacia" class="text-center py-5 d-none">
-                        <h3>Aún no tienes productos</h3>
-                        <p>Agrega prendas desde el catálogo para comenzar a personalizarlas</p>
-                        <a href="catalogo.html" class="btn btn-outline-dark btn-sm mt-2">Ir al catálogo</a>
-                    </div>
+              <!-- TALLAS -->
+              <div class="grupo-opcion mb-4">
+                <label class="form-label fw-bold small text-uppercase"
+                  >TALLA:</label
+                >
+                <div id="opcionesTallas" class="d-flex flex-wrap gap-2"></div>
+              </div>
 
-                    <!-- en el celular, arrastrar mueve el diseño y no cambia de producto -->
-                    <div id="carruselProductos" class="carousel slide d-none" data-bs-touch="false">
-                        <div class="carousel-inner fondo-carrusel-personalizado p-4 rounded text-white shadow"
-                            id="contenedor-productos">
-                            <!-- JavaScript dibuja aca un canvas por cada prenda -->
-                        </div>
+              <!-- COLORES -->
+              <div class="grupo-opcion mb-4">
+                <label class="form-label fw-bold small text-uppercase"
+                  >COLOR:</label
+                >
+                <div id="opcionesColores" class="d-flex flex-wrap gap-2"></div>
+              </div>
 
-                        <button class="carousel-control-prev" type="button" data-bs-target="#carruselProductos"
-                            data-bs-slide="prev" style="width: 8%;">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Anterior</span>
+              <!-- SUBIR DISEñO -->
+              <div class="grupo-opcion mb-4">
+                <label
+                  for="archivo-logo"
+                  class="form-label fw-bold small text-uppercase"
+                >
+                  DISEÑO:
+                </label>
+
+                <input
+                  type="file"
+                  id="archivo-logo"
+                  class="form-control"
+                  accept="image/png, image/jpeg, image/webp"
+                />
+
+                <small class="text-light">
+                  Sube tu archivo en formato PNG, JPG o WEBP (máximo 2 MB).
+                </small>
+
+                <!-- Controles que aparecen cuando ya hay un diseno subido -->
+                <div id="controlesDiseno" class="d-none mt-3">
+                  <p class="small mb-3">
+                    Arrastra el diseño para moverlo, las esquinas para cambiar
+                    su tamaño y el círculo naranja para girarlo. Toca cualquier
+                    punto de la prenda para llevarlo ahí. En el celular puedes
+                    pellizcar con dos dedos.
+                  </p>
+
+                  <label
+                    for="tamanoDiseno"
+                    class="form-label fw-bold small text-uppercase"
+                    >Tamaño</label
+                  >
+                  <input
+                    type="range"
+                    id="tamanoDiseno"
+                    class="form-range"
+                    min="5"
+                    max="150"
+                    value="30"
+                  />
+
+                  <label
+                    for="rotacionDiseno"
+                    class="form-label fw-bold small text-uppercase"
+                    >Rotación</label
+                  >
+                  <input
+                    type="range"
+                    id="rotacionDiseno"
+                    class="form-range"
+                    min="-180"
+                    max="180"
+                    value="0"
+                  />
+
+                  <div class="mb-2">
+                    <label for="desplazarX" class="form-label small mb-0"
+                      >Horizontal (izquierda ↔ derecha)</label
+                    >
+                    <input
+                      type="range"
+                      class="form-range"
+                      id="desplazarX"
+                      min="0"
+                      max="100"
+                      value="50"
+                    />
+                  </div>
+
+                  <div class="mb-2">
+                    <label for="desplazarY" class="form-label small mb-0"
+                      >Vertical (arriba ↕ abajo)</label
+                    >
+                    <input
+                      type="range"
+                      class="form-range"
+                      id="desplazarY"
+                      min="0"
+                      max="100"
+                      value="42"
+                    />
+                  </div>
+
+                  <div class="d-flex flex-wrap gap-2 mt-2">
+                    <button
+                      type="button"
+                      id="restablecerDiseno"
+                      class="btn btn-sm btn-outline-light"
+                    >
+                      Restablecer
+                    </button>
+                    <button
+                      type="button"
+                      id="voltearDiseno"
+                      class="btn btn-sm btn-outline-light"
+                    >
+                      Voltear
+                    </button>
+                    <button
+                      type="button"
+                      id="alternarGuias"
+                      class="btn btn-sm btn-outline-light"
+                    >
+                      Ocultar guías
+                    </button>
+                    <button
+                      type="button"
+                      id="quitarDiseno"
+                      class="btn btn-sm btn-outline-light"
+                    >
+                      Quitar diseño
+                    </button>
+
+                    <div class="panel-estilo">
+                      <h3 class="titulo-filtro">
+                        <i class="bi bi-brush me-2"></i>Estilo del diseño
+                      </h3>
+
+                      <!-- Los precios que se ven aqui deben coincidir con RECARGO_ESTAMPADO y RECARGO_BORDADO del JS -->
+                      <div class="opciones">
+                        <button
+                          type="button"
+                          class="chip-estilo activo"
+                          data-estilo="estampado"
+                        >
+                          Estampado (+$10.000)
                         </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#carruselProductos"
-                            data-bs-slide="next" style="width: 8%;">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                            <span class="visually-hidden">Siguiente</span>
+                        <button
+                          type="button"
+                          class="chip-estilo"
+                          data-estilo="bordado"
+                        >
+                          Bordado (+$25.000)
                         </button>
+                      </div>
+
+                      <!-- Solo se ve cuando el estilo es bordado -->
+                      <div id="controlBordado" class="d-none mt-3">
+                        <label
+                          for="relieveBordado"
+                          class="form-label small fw-semibold"
+                          >Relieve de las puntadas</label
+                        >
+                        <input
+                          type="range"
+                          class="form-range"
+                          id="relieveBordado"
+                          min="0.5"
+                          max="4"
+                          step="0.1"
+                          value="1.5"
+                        />
+                      </div>
                     </div>
+                  </div>
                 </div>
+              </div>
+
+              <!-- CANTIDAD -->
+              <div class="grupo-opcion mb-4">
+                <label
+                  for="inputCantidadPrenda"
+                  class="form-label fw-bold small text-uppercase"
+                  >Cantidad</label
+                >
+                <input
+                  type="number"
+                  id="inputCantidadPrenda"
+                  class="form-control bg-white text-dark"
+                  value="1"
+                  min="1"
+                />
+              </div>
             </div>
 
-            <!-- COLUMNA DERECHA: PERSONALIZACION -->
-            <div class="contenedor-panel col-12 col-lg-5 text-light p-4 rounded-3">
-                <div class="panel-personalizacion">
+            <!-- BOTON GUARDAR -->
+            <div class="acciones-producto">
+              <button type="button" id="btn-guardar">Guardar producto</button>
+              <p id="mensajeEstado" class="small mt-2 mb-0" role="status"></p>
 
-                    <h2>Personaliza tu prenda</h2>
-
-                    <!-- OPCIONES DE PERSONALIZACION -->
-                    <div id="opciones-producto" class="d-none">
-
-                        <div class="informacion-producto mb-4">
-                            <h3 id="nombre-producto"></h3>
-                            <p id="precio-producto"></p>
-                        </div>
-
-                        <!-- TALLAS -->
-                        <div class="grupo-opcion mb-4">
-                            <label class="form-label fw-bold small text-uppercase">TALLA:</label>
-                            <div id="opcionesTallas" class="d-flex flex-wrap gap-2"></div>
-                        </div>
-
-                        <!-- COLORES -->
-                        <div class="grupo-opcion mb-4">
-                            <label class="form-label fw-bold small text-uppercase">COLOR:</label>
-                            <div id="opcionesColores" class="d-flex flex-wrap gap-2"></div>
-                        </div>
-
-                        <!-- SUBIR DISEÑO -->
-                        <div class="grupo-opcion mb-4">
-                            <label for="archivo-logo" class="form-label fw-bold small text-uppercase">
-                                DISEÑO:
-                            </label>
-
-                            <input type="file" id="archivo-logo" class="form-control"
-                                accept="image/png, image/jpeg, image/webp">
-
-                            <small class="text-light">
-                                Sube tu archivo en formato PNG, JPG o WEBP (máximo 2 MB).
-                            </small>
-
-                            <!-- Controles que aparecen cuando ya hay un diseño subido -->
-                            <div id="controlesDiseno" class="d-none mt-3">
-                                <p class="small mb-3">
-                                    Arrastra el diseño para moverlo, las esquinas para cambiar su tamaño y el círculo
-                                    naranja para girarlo. Toca cualquier punto de la prenda para llevarlo ahí.
-                                    En el celular puedes pellizcar con dos dedos.
-                                </p>
-
-                                <label for="tamanoDiseno" class="form-label fw-bold small text-uppercase">Tamaño</label>
-                                <input type="range" id="tamanoDiseno" class="form-range" min="5" max="150" value="30">
-
-                                <label for="rotacionDiseno"
-                                    class="form-label fw-bold small text-uppercase">Rotación</label>
-                                <input type="range" id="rotacionDiseno" class="form-range" min="-180" max="180"
-                                    value="0">
-
-                                <div class="d-flex flex-wrap gap-2 mt-2">
-                                    <button type="button" id="restablecerDiseno"
-                                        class="btn btn-sm btn-outline-light">Restablecer</button>
-                                    <button type="button" id="voltearDiseno"
-                                        class="btn btn-sm btn-outline-light">Voltear</button>
-                                    <button type="button" id="alternarGuias"
-                                        class="btn btn-sm btn-outline-light">Ocultar guías</button>
-                                    <button type="button" id="quitarDiseno" class="btn btn-sm btn-outline-light">Quitar
-                                        diseño</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- CANTIDAD -->
-                        <div class="grupo-opcion mb-4">
-                            <label for="inputCantidadPrenda"
-                                class="form-label fw-bold small text-uppercase">Cantidad</label>
-                            <input type="number" id="inputCantidadPrenda" class="form-control bg-white text-dark"
-                                value="1" min="1">
-                        </div>
-
-                    </div>
-
-                    <!-- BOTÓN GUARDAR -->
-                    <div class="acciones-producto">
-                        <button type="button" id="btn-guardar">
-                            Guardar producto
-                        </button>
-                        <p id="mensajeEstado" class="small mt-2 mb-0" role="status"></p>
-                    </div>
-
-                </div>
+              <button
+                type="button"
+                id="btn-ir-carrito"
+                class="btn-confirmar-pedido"
+                disabled
+              >
+                Confirmar pedido
+              </button>
+              <p id="mensajeEstado" class="small mt-2 mb-0" role="status"></p>
             </div>
-
-        </section>
-
+          </div>
+          <div class="d-flex justify-content-end mb-2">
+            <div
+              class="d-inline-flex align-items-center gap-3 px-3 py-2 rounded-3 shadow-sm"
+              style="
+                background-color: #2f333d;
+                border: 1px solid rgba(36, 39, 46, 0.25);
+                border-left: 3px solid var(--tomato);
+              "
+            >
+              <span class="fw-semibold" style="color: var(--soft-linen)"
+                >Total:</span
+              >
+              <span
+                id="totalLista"
+                class="fw-bold fs-5"
+                style="color: var(--tomato); font-variant-numeric: tabular-nums"
+                >$67.000</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- ==================== FOOTER ==================== -->
     <footer class="footer">
-        <div class="container py-5">
-            <div class="row gy-4">
+      <div class="container py-5">
+        <div class="row gy-4">
+          <!-- LADO IZQUIERDO -->
+          <div class="col-12 col-md-5">
+            <a href="../index.html" class="text-decoration-none d-inline-block">
+              <span class="logo">BS</span>
+              <span class="marca">BLANK SPACE</span>
+            </a>
 
-                <!-- LADO IZQUIERDO -->
-                <div class="col-12 col-md-5">
-                    <a href="../index.html" class="text-decoration-none d-inline-block">
-                        <span class="logo">BS</span>
-                        <span class="marca">BLANK SPACE</span>
-                    </a>
+            <p class="fw-semibold mt-2">
+              Tu diseño y personalidad en una prenda
+            </p>
 
-                    <p class="fw-semibold mt-2">
-                        Tu diseño y personalidad en una prenda
-                    </p>
+            <div class="mt-4">
+              <h6 class="fw-bold mb-3 text-center text-md-start">SÍGUENOS</h6>
 
-                    <div class="mt-4">
-                        <h6 class="fw-bold mb-3">SÍGUENOS</h6>
-
-                        <ul class="list-unstyled d-flex gap-4 mb-0">
-                            <li>
-                                <a href="https://www.facebook.com/" class="social-link">
-                                    <i class="bi bi-facebook" id="facebook"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://www.instagram.com/" class="social-link">
-                                    <i class="bi bi-instagram" id="instagram"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://www.tiktok.com/" class="social-link">
-                                    <i class="bi bi-tiktok" id="tiktok"></i>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- LADO DERECHO -->
-                <div class="col-12 col-md-7">
-                    <div class="text-md-end mb-4">
-                        <a href="catalogo.html" class="btn-pedido">
-                            Hacer un pedido
-                            <i class="bi bi-arrow-up-right"></i>
-                        </a>
-                    </div>
-
-                    <nav class="footer-menu">
-                        <ul class="list-unstyled d-flex flex-wrap justify-content-md-end gap-3 gap-lg-4 mb-0">
-                            <li><a href="../index.html" class="footer-link">Inicio</a></li>
-                            <li><a href="sobre-nosotros.html" class="footer-link">Sobre nosotros</a></li>
-                            <li><a href="contacto.html" class="footer-link">Contacto</a></li>
-                            <li><a href="catalogo.html" class="footer-link">Catálogo</a></li>
-                            <li><a href="#" class="footer-link">¿Cómo funciona?</a></li>
-                            <li><a href="taller.html" class="footer-link">Taller 3D</a></li>
-                        </ul>
-                    </nav>
-
-                    <div class="text-md-end mt-4">
-                        <a href="#inicio" class="back-top">
-                            Volver arriba
-                            <i class="bi bi-arrow-up"></i>
-                        </a>
-                    </div>
-                </div>
-
+              <ul
+                class="list-unstyled d-flex flex-wrap justify-content-center justify-content-md-start gap-3 mb-0"
+              >
+                <li>
+                  <a
+                    href="https://github.com/Camilo-Forero04"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>Camilo-Forero04</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/IzaacAO"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>IzaacAO</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/DeVdMarca"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>DeVdMarca</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/JhonatanReyes276"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>JhonatanReyes276</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/nyckveramon-dotcom"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>nyckveramon-dotcom</span>
+                  </a>
+                </li>
+              </ul>
             </div>
-            <div class="copyright mt-5 pt-3">
-                <p class="mb-0">
-                    &copy; 2026 BLANKSPACE. Todos los derechos reservados.
-                </p>
+          </div>
+
+          <!-- LADO DERECHO -->
+          <div class="col-12 col-md-7">
+            <div class="text-md-end mb-4">
+              <a href="catalogo.html" class="btn-pedido">
+                Hacer un pedido
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
             </div>
+
+            <nav class="footer-menu">
+              <ul
+                class="list-unstyled d-flex flex-wrap justify-content-md-end gap-3 gap-lg-4 mb-0"
+              >
+                <li><a href="../index.html" class="footer-link">Inicio</a></li>
+                <li>
+                  <a href="sobre-nosotros.html" class="footer-link"
+                    >Sobre nosotros</a
+                  >
+                </li>
+                <li>
+                  <a href="contacto.html" class="footer-link">Contacto</a>
+                </li>
+                <li>
+                  <a href="catalogo.html" class="footer-link">Catálogo</a>
+                </li>
+                <li><a href="taller.html" class="footer-link">Taller 2D</a></li>
+              </ul>
+            </nav>
+
+            <div class="text-md-end mt-4">
+              <a href="#inicio" class="back-top">
+                Volver arriba
+                <i class="bi bi-arrow-up"></i>
+              </a>
+            </div>
+          </div>
         </div>
+        <div class="copyright mt-5 pt-3">
+          <p class="mb-0">
+            &copy; 2026 BLANKSPACE. Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
     </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
+    <script type="module">
+      import { prepararEncabezado } from '../JS/ui.js';
+      prepararEncabezado();
+    </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
     <script src="../JS/datos.js"></script>
     <script src="../JS/taller.js"></script>
-</body>
-
+  </body>
 </html>

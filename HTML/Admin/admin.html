@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Administrador</title>
+    <link rel="icon" type="image/svg+xml" href="../../IMG/favicon.svg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,7 +44,7 @@
 
   <body class="d-flex flex-column min-vh-100" id="inicio">
     <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-md navbar-bs py-3">
+    <nav class="navbar navbar-expand-md navbar-bs py-3 sticky-top">
       <div class="container d-flex justify-content-between align-items-center">
         <a class="navbar-brand d-flex align-items-center" href="index.html">
           <span class="logo">BS</span>
@@ -96,11 +97,12 @@
             <li class="nav-item">
               <a class="nav-link" href="../contacto.html">Contacto</a>
             </li>
-            <li class="nav-item"><a class="nav-link" href="../catalogo.html">Catálogo</a></li>
             <li class="nav-item">
-              <a class="nav-link" href="#">¿Cómo funciona?</a>
+              <a class="nav-link" href="../catalogo.html">Catálogo</a>
             </li>
-            <li class="nav-item"><a class="nav-link" href="../taller.html">Taller 3D</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="../taller.html">Taller 2D</a>
+            </li>
             <li class="nav-item">
               <a class="nav-link" href="admin.html">Admin</a>
             </li>
@@ -117,84 +119,18 @@
     </nav>
 
     <main class="contenido">
-      <h1 id="titulo-admin">Gestión de Productos</h1>
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <h1 id="titulo-admin" class="mb-0">Gestión de Productos</h1>
+        <button
+          type="button"
+          class="btn btn-tomato"
+          onclick="abrirModalCrear()"
+        >
+          + Nuevo producto
+        </button>
+      </div>
 
       <section class="gestion-productos">
-        <!-- Formulario -->
-        <div class="formulario-producto">
-          <form id="formulario-producto" class="row g-3">
-            <div class="col-12">
-              <label for="nombre" class="form-label">Nombre del producto</label>
-              <input type="text" class="form-control" id="nombre" />
-            </div>
-            <div class="col-12">
-              <label for="categoria" class="form-label">Tipo de Prenda</label>
-              <select id="categoria" class="form-select select-categoria">
-                <option selected disabled>Seleccionar</option>
-                <option value="camiseta">Camiseta</option>
-                <option value="gorra">Gorra</option>
-                <option value="medias">Medias</option>
-              </select>
-            </div>
-            <div class="col-12">
-              <label for="precio" class="form-label">Precio($) </label>
-              <input type="number" class="form-control" id="precio" />
-            </div>
-
-            <div class="col-12">
-              <label for="talla" class="form-label">Tallas </label>
-              <select
-                name="tallas[]"
-                id="talla"
-                multiple
-                class="form-select select-categoria"
-              >
-                <!--Desplega opciones dependiendo categoria-->
-              </select>
-            </div>
-            <div class="col-12">
-              <label for="color" class="form-label">Colores </label>
-              <select
-                id="color"
-                name="colores[]"
-                multiple
-                class="form-select select-categoria"
-              >
-                <option>Negro</option>
-                <option>Blanco</option>
-                <option>Naranja</option>
-                <option>Gris</option>
-                <option>Azul</option>
-                <option>Verde</option>
-                <option>Rojo</option>
-                <option>Café</option>
-              </select>
-            </div>
-            <div class="col-12">
-              <label class="form-label">Stock por Variante</label>
-              <div
-                id="contenedor-variantes"
-                class="d-flex flex-column gap-2 p-3 border rounded bg-dark text-light">
-                <span class="text-muted small">Selecciona tallas y colores para asignar el stock.</span>
-              </div>
-            </div>
-            <div class="col-12">
-              <label for="imagen" class="form-label">Subir imagen</label>
-              <label for="imagen" class="subir-imagen">
-                <span>+</span>
-              </label>
-              <input type="file" id="imagen" accept="image/*" hidden />
-            </div>
-            <div class="col-12">
-              <input
-                class="btn-solid theme-primary btn-guardar"
-                type="submit"
-                value="Guardar producto"
-              />
-            </div>
-          </form>
-        </div>
-
         <div class="tabla-productos">
           <div class="d-flex flex-wrap gap-2 mb-3">
             <div
@@ -230,7 +166,6 @@
 
             <select id="filtroColor" class="form-select w-auto pe-5">
               <option value="">Todos los colores</option>
-              <option value="negro">Negro</option>
               <option value="blanco">Blanco</option>
               <option value="azul">Azul</option>
               <option value="verde">Verde</option>
@@ -239,6 +174,14 @@
               <option value="gris">Gris</option>
               <option value="café">Café</option>
             </select>
+
+            <button
+              type="button"
+              id="btn-limpiar-filtros"
+              class="btn btn-limpiar-filtros"
+            >
+              <i class="bi bi-arrow-counterclockwise icono-bold"></i>
+            </button>
           </div>
           <table id="miTabla" class="table table-dark table-bordered">
             <thead>
@@ -248,8 +191,8 @@
                 <th scope="col">Nombre</th>
                 <th scope="col">Precio</th>
                 <th scope="col">Stock</th>
-                <th scope="col">Tallas</th>
-                <th scope="col">Colores</th>
+                <th scope="col">Resumen</th>
+                <th scope="col">Ver Stock</th>
                 <th scope="col">Acciones</th>
               </tr>
             </thead>
@@ -257,6 +200,257 @@
           </table>
         </div>
       </section>
+
+      <!-- MODAL CREAR Y EDITAR -->
+      <div
+        class="modal fade modal-admin modal-admin-dark"
+        id="modalProducto"
+        tabindex="-1"
+        aria-labelledby="modalProductoTitulo"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modalProductoTitulo">
+                Nuevo producto
+              </h5>
+              <button
+                type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="modal"
+                aria-label="Cerrar"
+              ></button>
+            </div>
+            <div class="modal-body">
+              <form id="formulario-producto" class="row g-3">
+                <div class="col-12">
+                  <label for="nombre" class="form-label"
+                    >Nombre del producto</label
+                  >
+                  <input type="text" class="form-control" id="nombre" />
+                </div>
+                <div class="col-12">
+                  <label for="categoria" class="form-label"
+                    >Tipo de Prenda</label
+                  >
+                  <select id="categoria" class="form-select select-categoria">
+                    <option selected disabled>Seleccionar</option>
+                    <option value="camiseta">Camiseta</option>
+                    <option value="gorra">Gorra</option>
+                    <option value="medias">Medias</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="precio" class="form-label">Precio($) </label>
+                  <input type="number" class="form-control" id="precio" />
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">Tallas </label>
+                  <div id="talla" class="d-flex flex-wrap gap-2">
+                    <span class="small text-secondary"
+                      >Selecciona un tipo de prenda para ver las tallas.</span
+                    >
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Colores </label>
+                  <div id="color" class="d-flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      class="color-swatch color-swatch-light"
+                      data-color="blanco"
+                      title="Blanco"
+                      style="background-color: #f8f9fa"
+                    >
+                      <i class="bi bi-check-lg"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="color-swatch"
+                      data-color="naranja"
+                      title="Naranja"
+                      style="background-color: #fd7e14"
+                    >
+                      <i class="bi bi-check-lg"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="color-swatch"
+                      data-color="gris"
+                      title="Gris"
+                      style="background-color: #6c757d"
+                    >
+                      <i class="bi bi-check-lg"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="color-swatch"
+                      data-color="azul"
+                      title="Azul"
+                      style="background-color: #0d6efd"
+                    >
+                      <i class="bi bi-check-lg"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="color-swatch"
+                      data-color="verde"
+                      title="Verde"
+                      style="background-color: #198754"
+                    >
+                      <i class="bi bi-check-lg"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="color-swatch"
+                      data-color="rojo"
+                      title="Rojo"
+                      style="background-color: #dc3545"
+                    >
+                      <i class="bi bi-check-lg"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="color-swatch"
+                      data-color="café"
+                      title="Café"
+                      style="background-color: #795548"
+                    >
+                      <i class="bi bi-check-lg"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Stock por Variante</label>
+                  <div
+                    id="contenedor-variantes"
+                    class="d-flex flex-column gap-2 p-3 border rounded bg-dark text-light"
+                  >
+                    <span class="text-muted small"
+                      >Selecciona tallas y colores para asignar el stock.</span
+                    >
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label for="imagen" class="form-label">Subir imagen</label>
+                  <label
+                    for="imagen"
+                    id="dropzone-imagen"
+                    class="dropzone-imagen"
+                  >
+                    <img
+                      id="preview-imagen"
+                      class="dropzone-preview d-none"
+                      alt="Vista previa"
+                    />
+                    <div id="dropzone-placeholder" class="dropzone-placeholder">
+                      <i class="bi bi-cloud-arrow-up fs-2"></i>
+                      <span>Arrastra una imagen o haz clic para subir</span>
+                      <small>PNG, JPG</small>
+                    </div>
+                  </label>
+                  <input type="file" id="imagen" accept="image/*" hidden />
+                </div>
+                <div class="col-12 d-flex justify-content-end gap-2">
+                  <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal"
+                  >
+                    Cancelar
+                  </button>
+                  <input
+                    class="btn btn-tomato"
+                    type="submit"
+                    value="Guardar producto"
+                  />
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL VER VARIANTES -->
+      <div
+        class="modal fade modal-admin modal-admin-dark"
+        id="modalVariantes"
+        tabindex="-1"
+        aria-labelledby="modalVariantesTitulo"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modalVariantesTitulo">Variantes</h5>
+              <button
+                type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="modal"
+                aria-label="Cerrar"
+              ></button>
+            </div>
+            <div class="modal-body" id="contenido-variantes"></div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-tomato"
+                data-bs-dismiss="modal"
+              >
+                Cerrar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODAL CONFIRMAR ELIMINAR -->
+      <div
+        class="modal fade modal-admin"
+        id="modalEliminar"
+        tabindex="-1"
+        aria-labelledby="modalEliminarTitulo"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modalEliminarTitulo">
+                Confirmar eliminación
+              </h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Cerrar"
+              ></button>
+            </div>
+            <div class="modal-body">
+              <p class="mb-0">
+                ¿Eliminar <strong id="eliminar-nombre"></strong>?
+              </p>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                data-bs-dismiss="modal"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                class="btn btn-tomato btn-sm"
+                onclick="confirmarEliminar()"
+              >
+                Eliminar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </main>
 
     <footer class="footer">
@@ -265,7 +459,7 @@
           <!-- LADO IZQUIERDO -->
           <div class="col-12 col-md-5">
             <!-- Marca -->
-            <a href="/index.html" class="text-decoration-none d-inline-block">
+            <a href="../../index.html" class="text-decoration-none d-inline-block">
               <span class="logo">BS</span>
               <span class="marca">BLANK SPACE</span>
             </a>
@@ -276,22 +470,64 @@
 
             <!-- Redes sociales -->
             <div class="mt-4">
-              <h6 class="fw-bold mb-3">SÍGUENOS</h6>
+              <h6 class="fw-bold mb-3 text-center text-md-start">SÍGUENOS</h6>
 
-              <ul class="list-unstyled d-flex gap-4 mb-0">
+              <ul
+                class="list-unstyled d-flex flex-wrap justify-content-center justify-content-md-start gap-3 mb-0"
+              >
                 <li>
-                  <a href="https://www.facebook.com/" class="social-link">
-                    <i class="bi bi-facebook" id="facebook"></i>
+                  <a
+                    href="https://github.com/Camilo-Forero04"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>Camilo-Forero04</span>
                   </a>
                 </li>
                 <li>
-                  <a href="https://www.instagram.com/" class="social-link">
-                    <i class="bi bi-instagram" id="instagram"></i>
+                  <a
+                    href="https://github.com/IzaacAO"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>IzaacAO</span>
                   </a>
                 </li>
                 <li>
-                  <a href="https://www.tiktok.com/" class="social-link">
-                    <i class="bi bi-tiktok" id="tiktok"></i>
+                  <a
+                    href="https://github.com/DeVdMarca"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>DeVdMarca</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/JhonatanReyes276"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>JhonatanReyes276</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/nyckveramon-dotcom"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>nyckveramon-dotcom</span>
                   </a>
                 </li>
               </ul>
@@ -302,7 +538,7 @@
           <div class="col-12 col-md-7">
             <!-- Botón de pedido -->
             <div class="text-md-end mb-4">
-              <a href="/HTML/catalogo.html" class="btn-pedido">
+              <a href="../catalogo.html" class="btn-pedido">
                 Hacer un pedido
                 <i class="bi bi-arrow-up-right"></i>
               </a>
@@ -313,20 +549,21 @@
               <ul
                 class="list-unstyled d-flex flex-wrap justify-content-md-end gap-3 gap-lg-4 mb-0"
               >
-                <li><a href="/index.html" class="footer-link">Inicio</a></li>
+                <li><a href="../../index.html" class="footer-link">Inicio</a></li>
                 <li>
-                  <a href="/HTML/sobre-nosotros.html" class="footer-link"
+                  <a href="../sobre-nosotros.html" class="footer-link"
                     >Sobre nosotros</a
                   >
                 </li>
                 <li>
-                  <a href="/HTML/contacto.html" class="footer-link">Contacto</a>
+                  <a href="../contacto.html" class="footer-link">Contacto</a>
                 </li>
                 <li>
-                  <a href="/HTML/catalogo.html" class="footer-link">Catálogo</a>
+                  <a href="../catalogo.html" class="footer-link">Catálogo</a>
                 </li>
-                <li><a href="#" class="footer-link">¿Cómo funciona?</a></li>
-                <li><a href="#" class="footer-link">Taller 3D</a></li>
+                <li>
+                  <a href="../taller.html" class="footer-link">Taller 2D</a>
+                </li>
               </ul>
             </nav>
 
@@ -346,7 +583,10 @@
         </div>
       </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script type="module">
+      import { prepararEncabezado } from '../../JS/ui.js';
+      prepararEncabezado();
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.js"></script>
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"

@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contacto</title>
+  <link rel="icon" type="image/svg+xml" href="../IMG/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -17,10 +18,8 @@
   <script src="https://kit.fontawesome.com/e4df4f1c22.js" crossorigin="anonymous" defer></script>
 </head>
 
-<body class="d-flex flex-column min-vh-100" id="inicio">
-  <!---------------------------------- NAVBAR----------------- -->
-
- <nav class="navbar navbar-expand-md navbar-bs py-3">
+<!---------------------------------- NAVBAR----------------- -->
+<nav class="navbar navbar-expand-md navbar-bs py-3 sticky-top">
   <div class="container d-flex justify-content-between align-items-center">
     
     <a class="navbar-brand d-flex align-items-center" href="../index.html">
@@ -39,25 +38,38 @@
       </a>
     </div>
 
-    <button class="navbar-toggler border-0 p-0 d-none" type="button" data-bs-toggle="collapse"
-      data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-      <i class="bi bi-list text-white fs-3"></i>
-    </button>
-
-    <div class="collapse navbar-collapse" id="menu">
+    <div class="collapse navbar-collapse menu" id="menu">
       <ul class="navbar-nav mx-auto">
         <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
         <li class="nav-item"><a class="nav-link" href="sobre-nosotros.html">Sobre nosotros</a></li>
-        <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
-        <li class="nav-item"><a class="nav-link" href="../HTML/catalogo.html">Catálogo</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">¿Cómo funciona?</a></li>
-        <li class="nav-item"><a class="nav-link" href="./taller.html">Taller 3D</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link" href="taller.html">Taller 2D</a></li>
         
+        <!-- Solo visible para ADMIN -->
+        <li class="nav-item" data-ver="ADMIN" hidden>
+          <a class="nav-link text-warning fw-bold" href="Admin/panel.html">Admin</a>
+        </li>
       </ul>
 
-      <a href="#" class="carrito text-decoration-none d-none d-md-flex align-items-center">
-        <i class="bi bi-cart3 fs-4"></i><span class="badge"></span>
-      </a>
+      <div class="d-flex align-items-center gap-3">
+        <!-- Visible cuando NO hay sesión -->
+        <a href="login.html" class="btn btn-outline-light btn-sm rounded-pill px-3" data-ver="sin-sesion">
+          Ingresar
+        </a>
+
+        <!-- Visible cuando SÍ hay sesión -->
+        <div class="d-flex align-items-center gap-2 text-white small" data-ver="con-sesion" hidden>
+          <span id="quien" class="d-flex align-items-center gap-2"></span>
+          <button type="button" id="salir" class="btn btn-danger btn-sm rounded-pill px-3">
+            Salir
+          </button>
+        </div>
+
+        <a href="#" class="carrito text-decoration-none d-none d-md-flex align-items-center">
+          <i class="bi bi-cart3 fs-4"></i><span class="badge">0</span>
+        </a>
+      </div>
     </div>
 
   </div>
@@ -168,7 +180,7 @@
         <div class="col-12 col-md-5">
 
           <!-- Marca -->
-          <a href="/index.html" class="text-decoration-none d-inline-block">
+          <a href="../index.html" class="text-decoration-none d-inline-block">
             <span class="logo">BS</span>
             <span class="marca">BLANK SPACE</span>
           </a>
@@ -179,35 +191,76 @@
 
           <!-- Redes sociales -->
           <div class="mt-4">
-            <h6 class="fw-bold mb-3">SÍGUENOS</h6>
+              <h6 class="fw-bold mb-3 text-center text-md-start">SÍGUENOS</h6>
 
-            <ul class="list-unstyled d-flex gap-4 mb-0">
-              <li>
-                <a href="https://www.facebook.com/" class="social-link">
-                  <i class="bi bi-facebook" id="facebook"></i>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.instagram.com/" class="social-link">
-                  <i class="bi bi-instagram" id="instagram"></i>
-                </a>
-              </li>
-              <li>
-                <a href="https://www.tiktok.com/" class="social-link">
-                  <i class="bi bi-tiktok" id="tiktok"></i>
-                </a>
-              </li>
-            </ul>
+              <ul
+                class="list-unstyled d-flex flex-wrap justify-content-center justify-content-md-start gap-3 mb-0"
+              >
+                <li>
+                  <a
+                    href="https://github.com/Camilo-Forero04"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>Camilo-Forero04</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/IzaacAO"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>IzaacAO</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/DeVdMarca"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>DeVdMarca</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/JhonatanReyes276"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>JhonatanReyes276</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/nyckveramon-dotcom"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-link text-decoration-none"
+                  >
+                    <i class="bi bi-github" aria-hidden="true"></i>
+                    <span>nyckveramon-dotcom</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
-
-        </div>
 
         <!-- LADO DERECHO -->
         <div class="col-12 col-md-7">
 
           <!-- Botón de pedido -->
           <div class="text-md-end mb-4">
-            <a href="/HTML/catalogo.html" class="btn-pedido">
+            <a href="catalogo.html" class="btn-pedido">
               Hacer un pedido
               <i class="bi bi-arrow-up-right"></i>
             </a>
@@ -216,12 +269,11 @@
           <!-- Menú -->
           <nav class="footer-menu">
             <ul class="list-unstyled d-flex flex-wrap justify-content-md-end gap-3 gap-lg-4 mb-0">
-              <li><a href="/index.html" class="footer-link">Inicio</a></li>
-              <li><a href="/HTML/sobre-nosotros.html" class="footer-link">Sobre nosotros</a></li>
-              <li><a href="/HTML/contacto.html" class="footer-link">Contacto</a></li>
-              <li><a href="../HTML/catalogo.html" class="footer-link">Catálogo</a></li>
-              <li><a href="#" class="footer-link">¿Cómo funciona?</a></li>
-              <li><a href="#" class="footer-link">Taller 3D</a></li>
+              <li><a href="../index.html" class="footer-link">Inicio</a></li>
+              <li><a href="sobre-nosotros.html" class="footer-link">Sobre nosotros</a></li>
+              <li><a href="contacto.html" class="footer-link">Contacto</a></li>
+              <li><a href="catalogo.html" class="footer-link">Catálogo</a></li>
+              <li><a href="taller.html" class="footer-link">Taller 2D</a></li>
             </ul>
           </nav>
 
@@ -243,7 +295,10 @@
 
     </div>
   </footer>
-
+  <script type="module">
+    import { prepararEncabezado } from '../JS/ui.js';
+    prepararEncabezado();
+  </script>
   <script src="/JS/contacto.js"></script>
 </body>
 
