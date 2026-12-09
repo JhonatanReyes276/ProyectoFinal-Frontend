@@ -334,24 +334,29 @@
                   </div>
                 </div>
                 <div class="col-12">
-                  <label for="imagen" class="form-label">Subir imagen</label>
-                  <label
-                    for="imagen"
-                    id="dropzone-imagen"
-                    class="dropzone-imagen"
-                  >
+                  <label for="imagen-url" class="form-label">URL o ruta de la imagen</label>
+                  <input
+                    type="text"
+                    class="form-control mb-2"
+                    id="imagen-url"
+                    maxlength="500"
+                    placeholder="https://... o IMG/camiseta-blanca.png"
+                  />
+                  <select id="imagen-existente" class="form-select form-select-sm mb-2">
+                    <option value="">O selecciona una imagen ya guardada...</option>
+                  </select>
+                  <div class="dropzone-imagen" id="dropzone-imagen" style="cursor: default;">
                     <img
                       id="preview-imagen"
                       class="dropzone-preview d-none"
                       alt="Vista previa"
                     />
                     <div id="dropzone-placeholder" class="dropzone-placeholder">
-                      <i class="bi bi-cloud-arrow-up fs-2"></i>
-                      <span>Arrastra una imagen o haz clic para subir</span>
-                      <small>PNG, JPG</small>
+                      <i class="bi bi-image fs-2"></i>
+                      <span>Vista previa de la imagen</span>
+                      <small>Ingresa una URL válida o una ruta local (máx. 500 caracteres)</small>
                     </div>
-                  </label>
-                  <input type="file" id="imagen" accept="image/*" hidden />
+                  </div>
                 </div>
                 <div class="col-12 d-flex justify-content-end gap-2">
                   <button
@@ -361,11 +366,13 @@
                   >
                     Cancelar
                   </button>
-                  <input
+                  <button
+                    id="btn-guardar-producto"
                     class="btn btn-tomato"
                     type="submit"
-                    value="Guardar producto"
-                  />
+                  >
+                    Guardar producto
+                  </button>
                 </div>
               </form>
             </div>
@@ -442,6 +449,7 @@
               </button>
               <button
                 type="button"
+                id="btn-confirmar-eliminar"
                 class="btn btn-tomato btn-sm"
                 onclick="confirmarEliminar()"
               >
@@ -452,6 +460,8 @@
         </div>
       </div>
     </main>
+
+    <div id="avisos" class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080" aria-live="polite"></div>
 
     <footer class="footer">
       <div class="container py-5">
@@ -593,7 +603,6 @@
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
       crossorigin="anonymous"
     ></script>
-    <script src="../../JS/datos.js" defer></script>
-    <script src="../../JS/admin.js" defer></script>
+    <script type="module" src="../../JS/paginas/admin.js"></script>
   </body>
 </html>

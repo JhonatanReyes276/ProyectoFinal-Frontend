@@ -54,7 +54,9 @@ export function exigirRol(...roles) {
         return false;
     }
     if (roles.length && !roles.includes(usuario.rol)) {
-        document.querySelector('main').innerHTML = `
+        const inicioUrl = new URL('../index.html', import.meta.url).href;
+        const contenedor = document.querySelector('main') ?? document.body;
+        contenedor.innerHTML = `
             <section class="aviso-pagina">
                 <h1>Esta sección no es para tu cuenta</h1>
                 <p>Ingresaste como ${NOMBRES_DE_ROL[usuario.rol]}. Si necesitas otro permiso, pídeselo al equipo de Blank Space.</p>
