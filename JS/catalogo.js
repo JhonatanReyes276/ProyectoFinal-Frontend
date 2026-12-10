@@ -311,15 +311,6 @@ document.addEventListener("DOMContentLoaded", function () {
       actualizar();
     });
   }
-  if (botonIrTaller3D) {
-    botonIrTaller3D.addEventListener("click", function () {
-      if (lista.length === 0) {
-        alert("Tu lista está vacía.");
-        return;
-      }
-      window.location.href = "./taller.html";
-    });
-  }
 
   actualizar();
 });
