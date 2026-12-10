@@ -55,6 +55,7 @@ function renderizarPedidos(lista) {
     if (badgeTotal) {
         const n = lista.length;
         badgeTotal.textContent = `Total: ${n} ${n === 1 ? 'pedido' : 'pedidos'}`;
+        badgeTotal.className = `badge bg-tomato fw-semibold`;
     }
 
     if (!lista.length) {

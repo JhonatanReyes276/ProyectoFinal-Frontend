@@ -1860,3 +1860,18 @@ p {
 #relieveBordado {
   accent-color: var(--acento);
 }
+
+#total-pedidos {
+  background-color: var(--tomato);
+  color: var(--shadow-gray);
+  border: 1px solid var(--tomato);
+}
+
+#btn-filtrar-pedidos {
+  background-color: var(--charcoal-blue);
+}
+
+.filtro-item {
+  flex: 1 1 250px;
+  min-width: 0;
+}
