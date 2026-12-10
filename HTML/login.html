@@ -39,7 +39,8 @@
 
                 <div class="d-flex justify-content-between align-items-center mb-4 small">
                     <label class="form-check-label"><input type="checkbox" class="form-check-input me-2">Recordarme</label>
-                    <a href="#" class="text-decoration-none text-muted align-content">Olvidaste la contraseña?</a>
+                    <a href="#" id="linkOlvideContrasena" class="text-decoration-none text-muted align-content"
+                        data-bs-toggle="modal" data-bs-target="#modalRecuperar">Olvidaste la contraseña?</a>
                 </div>
                 <button type="submit" class="btn btn-danger btn-lg w-100 fw-bold rounded-pill">INGRESAR</button>
             </form>
@@ -120,6 +121,72 @@
 
     </div>
 
+    <!-- Modal Recuperar Contraseña -->
+    <div class="modal fade" id="modalRecuperar" tabindex="-1" aria-labelledby="modalRecuperarLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="modalRecuperarLabel">Recuperar contraseña</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body pt-3">
+                    <div id="alertaRecuperar" class="alert d-none small py-2" role="alert"></div>
+
+                    <!-- Paso 1: Solicitar código -->
+                    <form id="formSolicitarCodigo">
+                        <p class="text-muted small mb-3">
+                            Ingresa el correo asociado a tu cuenta y te enviaremos un código de 6 dígitos para restablecer tu contraseña.
+                        </p>
+                        <div class="mb-3">
+                            <input type="email" id="correoRecuperar" class="form-control" placeholder="Correo electrónico" required>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100 fw-bold rounded-pill"
+                            style="background-color: var(--tomato); border-color: var(--tomato);">
+                            ENVIAR CÓDIGO
+                        </button>
+                    </form>
+
+                    <!-- Paso 2: Ingresar código y nueva contraseña -->
+                    <form id="formRestablecerContrasena" class="d-none">
+                        <p class="text-muted small mb-3" id="textoCorreoEnviado">
+                            Ingresa el código de 6 dígitos que enviamos a tu correo y elige tu nueva contraseña.
+                        </p>
+                        <div class="mb-3">
+                            <input type="text" id="codigoRecuperar" class="form-control text-center fw-bold"
+                                inputmode="numeric" maxlength="6" pattern="[0-9]{6}"
+                                placeholder="Código de 6 dígitos" autocomplete="one-time-code" required>
+                        </div>
+                        <div class="mb-3">
+                            <div class="position-relative">
+                                <input type="password" id="nuevaContrasenaRecuperar" class="form-control password-input"
+                                    placeholder="Nueva contraseña" required>
+                                <button type="button" id="mostrarNuevaContrasena"
+                                    style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 10; border: none; background: transparent; color: black;">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                            <ul class="requisitos mt-2" id="requisitosRecuperar">
+                                <li id="recLongitud">Mínimo 8 caracteres</li>
+                                <li id="recMayuscula">Una letra mayúscula</li>
+                                <li id="recMinuscula">Una letra minúscula</li>
+                                <li id="recNumero">Un número</li>
+                                <li id="recEspecial">Un carácter especial</li>
+                            </ul>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100 fw-bold rounded-pill mb-2"
+                            style="background-color: var(--tomato); border-color: var(--tomato);">
+                            CAMBIAR CONTRASEÑA
+                        </button>
+                        <button type="button" id="btnVolverPaso1" class="btn btn-link btn-sm w-100 text-muted text-decoration-none">
+                            ← Usar otro correo o reenviar código
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
     <script type="module" src="../JS/paginas/login.js"></script>
 </body>
 
