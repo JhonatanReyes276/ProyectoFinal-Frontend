@@ -103,17 +103,45 @@
             <li class="nav-item">
               <a class="nav-link" href="../taller.html">Taller 2D</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" data-ver="ADMIN">
               <a class="nav-link" href="admin.html">Admin</a>
+            </li>
+            <li class="nav-item" data-ver="ADMIN">
+              <a class="nav-link" href="../vistasPedidos.html">Pedidos</a>
             </li>
           </ul>
 
-          <a
-            href="#"
-            class="carrito text-decoration-none d-none d-md-flex align-items-center"
-          >
-            <i class="bi bi-cart3 fs-4"></i><span class="badge">0</span>
-          </a>
+          <div class="d-flex align-items-center gap-3">
+            <a
+              href="../login.html"
+              class="btn btn-outline-light btn-sm rounded-pill px-3"
+              data-ver="sin-sesion"
+            >
+              Iniciar Sesión
+            </a>
+
+            <div
+              class="d-flex align-items-center gap-2 text-white small d-none"
+              data-ver="con-sesion"
+              hidden
+            >
+              <span id="quien" class="d-flex align-items-center gap-2"></span>
+              <button
+                type="button"
+                id="salir"
+                class="btn btn-danger btn-sm rounded-pill px-3"
+              >
+                Salir
+              </button>
+            </div>
+
+            <a
+              href="../vista-carrito.html"
+              class="carrito text-decoration-none d-none d-md-flex align-items-center"
+            >
+              <i class="bi bi-cart3 fs-4"></i><span class="badge">0</span>
+            </a>
+          </div>
         </div>
       </div>
     </nav>
@@ -334,29 +362,27 @@
                   </div>
                 </div>
                 <div class="col-12">
-                  <label for="imagen-url" class="form-label">URL o ruta de la imagen</label>
-                  <input
-                    type="text"
-                    class="form-control mb-2"
-                    id="imagen-url"
-                    maxlength="500"
-                    placeholder="https://... o IMG/camiseta-blanca.png"
-                  />
-                  <select id="imagen-existente" class="form-select form-select-sm mb-2">
-                    <option value="">O selecciona una imagen ya guardada...</option>
-                  </select>
-                  <div class="dropzone-imagen" id="dropzone-imagen" style="cursor: default;">
+                  <label for="imagen" class="form-label">Subir imagen</label>
+                  <label
+                    for="imagen"
+                    id="dropzone-imagen"
+                    class="dropzone-imagen"
+                  >
                     <img
                       id="preview-imagen"
                       class="dropzone-preview d-none"
                       alt="Vista previa"
                     />
                     <div id="dropzone-placeholder" class="dropzone-placeholder">
-                      <i class="bi bi-image fs-2"></i>
-                      <span>Vista previa de la imagen</span>
-                      <small>Ingresa una URL válida o una ruta local (máx. 500 caracteres)</small>
+                      <i class="bi bi-cloud-arrow-up fs-2"></i>
+                      <span>Arrastra una imagen o haz clic para subir</span>
+                      <small>PNG, JPG, WEBP</small>
                     </div>
-                  </div>
+                  </label>
+                  <input type="file" id="imagen" accept="image/*" hidden />
+                  <select id="imagen-existente" class="form-select form-select-sm mt-2">
+                    <option value="">O reutilizar una imagen ya guardada...</option>
+                  </select>
                 </div>
                 <div class="col-12 d-flex justify-content-end gap-2">
                   <button
