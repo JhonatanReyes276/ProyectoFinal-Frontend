@@ -19,7 +19,7 @@ const RUTA_VARIANTES = "/api/productos-variantes";
 const RUTA_TALLAS = "/api/tallas";
 const RUTA_COLORES = "/api/colores";
 const RUTA_CATEGORIAS_DISENO = "/api/categoriadisenio";
-const RUTA_DISENOS = "/api/disenio";
+const RUTA_DISENOS = "/api/diseños";
 
 const COLORES = {
   blanco: "#f8f9fa",
