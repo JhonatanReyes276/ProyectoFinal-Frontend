@@ -1,6 +1,6 @@
-import { pedir, ErrorApi } from './api.js';
-import { guardarToken } from './sesion.js';
-import { conCarga } from './ui.js';
+import { pedir, ErrorApi } from '../api.js';
+import { guardarToken } from '../sesion.js';
+import { conCarga } from '../ui.js';
 
 
 // 1. LÓGICA DE GIRO (CORTINA ROJA)
@@ -75,13 +75,20 @@ if (registroForm) {
                     cuerpo: { nombreCompleto, correo, contrasena }
                 });
 
-                // Si el backend devuelve el token de una vez al registrarse, lo guardamos y entramos
-                if (datos && datos.token) {
-                    guardarToken(datos.token);
+                let token = datos?.token;
+                if (!token) {
+                    const loginDatos = await pedir('/api/auth/login', {
+                        metodo: 'POST',
+                        cuerpo: { correo, contrasena }
+                    });
+                    token = loginDatos?.token;
+                }
+
+                if (token) {
+                    guardarToken(token);
                     alert(`¡Cuenta creada con éxito, ${nombreCompleto}!`);
                     alIniciarSesionCorrectamente();
                 } else {
-                    // Si el backend solo registra y pide iniciar sesión, giramos la tarjeta al Login
                     alert(`¡Cuenta creada con éxito, ${nombreCompleto}! Ahora inicia sesión.`);
                     registroForm.reset();
                     if (movingPage) movingPage.classList.remove('flipped');

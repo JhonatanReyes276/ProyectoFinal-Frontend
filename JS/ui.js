@@ -1,6 +1,6 @@
 import { usuarioActual, cerrarSesion } from './sesion.js';
 
-const NOMBRES_DE_ROL = { CLIENTE: 'Cliente', ADMIN: 'Admin'};
+const NOMBRES_DE_ROL = { CLIENTE: 'Cliente', ADMIN: 'Admin' };
 
 
 function obtenerBaseRaiz() {
@@ -21,6 +21,7 @@ export function prepararEncabezado() {
         else if (regla === 'con-sesion') visible = Boolean(usuario);
         else visible = Boolean(usuario) && regla.split(',').includes(usuario.rol);
         elemento.hidden = !visible;
+        elemento.classList.toggle('d-none', !visible);
     });
 
     const pagina = location.pathname.split('/').pop() || 'index.html';
@@ -32,16 +33,14 @@ export function prepararEncabezado() {
     const quien = document.querySelector('#quien');
     if (usuario && quien) {
         quien.replaceChildren();
-        const correo = document.createElement('span');
-        correo.textContent = usuario.correo;
         const rol = document.createElement('span');
-        rol.className = 'rol';
+        rol.className = 'rol badge bg-secondary';
         rol.textContent = NOMBRES_DE_ROL[usuario.rol] ?? usuario.rol;
-        quien.append(correo, rol);
+        quien.append(rol);
     }
     document.querySelector('#salir')?.addEventListener('click', () => {
         cerrarSesion();
-        location.href = 'index.html';
+        location.href = `${base}index.html`;
     });
 }
 
@@ -49,18 +48,17 @@ export function exigirRol(...roles) {
     const usuario = usuarioActual();
     const base = obtenerBaseRaiz();
     if (!usuario) {
-        const volver = encodeURIComponent(location.pathname.split('/').pop());
-        location.href =  `${base}HTML/login.html?volver=${volver}`;
+        const volver = encodeURIComponent(location.pathname);
+        location.href = `${base}HTML/login.html?volver=${volver}`;
         return false;
     }
     if (roles.length && !roles.includes(usuario.rol)) {
-        const inicioUrl = new URL('../index.html', import.meta.url).href;
         const contenedor = document.querySelector('main') ?? document.body;
         contenedor.innerHTML = `
             <section class="aviso-pagina">
                 <h1>Esta sección no es para tu cuenta</h1>
-                <p>Ingresaste como ${NOMBRES_DE_ROL[usuario.rol]}. Si necesitas otro permiso, pídeselo al equipo de Blank Space.</p>
-                <a class="boton" href="${base}HTML/index.html">Ver inicio</a>
+                <p>Ingresaste como ${NOMBRES_DE_ROL[usuario.rol] ?? usuario.rol}. Si necesitas otro permiso, pídeselo al equipo de Blank Space.</p>
+                <a class="boton" href="${base}index.html">Ver inicio</a>
             </section>`;
         return false;
     }
