@@ -187,4 +187,165 @@ if (contrasenaLogin && botonMostrarLogin) {
             if (iconoLogin) iconoLogin.classList.replace('fa-eye-slash', 'fa-eye');
         }
     });
-}valor.length <= 20
+}
+
+
+// 6. recuperación de contraseña (POST /api/auth/olvide-contrasena y /api/auth/restablecer-contrasena)
+
+const modalRecuperarEl = document.getElementById('modalRecuperar');
+const alertaRecuperar = document.getElementById('alertaRecuperar');
+const formSolicitarCodigo = document.getElementById('formSolicitarCodigo');
+const formRestablecerContrasena = document.getElementById('formRestablecerContrasena');
+const correoRecuperarInput = document.getElementById('correoRecuperar');
+const codigoRecuperarInput = document.getElementById('codigoRecuperar');
+const nuevaContrasenaInput = document.getElementById('nuevaContrasenaRecuperar');
+const mostrarNuevaContrasenaBtn = document.getElementById('mostrarNuevaContrasena');
+const requisitosRecuperar = document.getElementById('requisitosRecuperar');
+const btnVolverPaso1 = document.getElementById('btnVolverPaso1');
+
+let correoEnRecuperacion = '';
+
+function mostrarAlertaRecuperar(tipo, texto) {
+    if (!alertaRecuperar) return;
+    alertaRecuperar.className = `alert alert-${tipo} small py-2`;
+    alertaRecuperar.textContent = texto;
+}
+
+function ocultarAlertaRecuperar() {
+    if (!alertaRecuperar) return;
+    alertaRecuperar.className = 'alert d-none small py-2';
+    alertaRecuperar.textContent = '';
+}
+
+function irAPaso1() {
+    ocultarAlertaRecuperar();
+    formSolicitarCodigo?.classList.remove('d-none');
+    formRestablecerContrasena?.classList.add('d-none');
+    formRestablecerContrasena?.reset();
+    requisitosRecuperar?.classList.remove('mostrar');
+    formRestablecerContrasena?.querySelectorAll('input').forEach(i => i.classList.remove('is-valid', 'is-invalid'));
+}
+
+function cumpleRequisitosContrasena(valor) {
+    return (
+        valor.length >= 8 &&
+        valor.length <= 20 &&
+        /[A-Z]/.test(valor) &&
+        /[a-z]/.test(valor) &&
+        /[0-9]/.test(valor) &&
+        /[^A-Za-z0-9]/.test(valor)
+    );
+}
+
+if (modalRecuperarEl) {
+    modalRecuperarEl.addEventListener('show.bs.modal', () => {
+        irAPaso1();
+        const correoLogin = document.getElementById('emailLogin')?.value.trim();
+        if (correoLogin && correoRecuperarInput) {
+            correoRecuperarInput.value = correoLogin;
+        }
+    });
+}
+
+if (btnVolverPaso1) {
+    btnVolverPaso1.addEventListener('click', irAPaso1);
+}
+
+if (nuevaContrasenaInput && requisitosRecuperar) {
+    nuevaContrasenaInput.addEventListener('input', () => {
+        const valor = nuevaContrasenaInput.value;
+        requisitosRecuperar.classList.toggle('mostrar', valor.length > 0);
+        document.getElementById('recLongitud')?.classList.toggle('valido', valor.length >= 8 && valor.length <= 20);
+        document.getElementById('recMayuscula')?.classList.toggle('valido', /[A-Z]/.test(valor));
+        document.getElementById('recMinuscula')?.classList.toggle('valido', /[a-z]/.test(valor));
+        document.getElementById('recNumero')?.classList.toggle('valido', /[0-9]/.test(valor));
+        document.getElementById('recEspecial')?.classList.toggle('valido', /[^A-Za-z0-9]/.test(valor));
+    });
+}
+
+if (nuevaContrasenaInput && mostrarNuevaContrasenaBtn) {
+    const icono = mostrarNuevaContrasenaBtn.querySelector('i');
+    mostrarNuevaContrasenaBtn.addEventListener('click', () => {
+        if (nuevaContrasenaInput.type === 'password') {
+            nuevaContrasenaInput.type = 'text';
+            if (icono) icono.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+            nuevaContrasenaInput.type = 'password';
+            if (icono) icono.classList.replace('fa-eye-slash', 'fa-eye');
+        }
+    });
+}
+
+if (formSolicitarCodigo) {
+    formSolicitarCodigo.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        ocultarAlertaRecuperar();
+
+        const correo = correoRecuperarInput.value.trim();
+        const boton = formSolicitarCodigo.querySelector('button[type="submit"]');
+
+        try {
+            await conCarga(boton, 'Enviando...', async () => {
+                await pedir('/api/auth/olvide-contrasena', {
+                    metodo: 'POST',
+                    cuerpo: { correo }
+                });
+
+                correoEnRecuperacion = correo;
+                formSolicitarCodigo.classList.add('d-none');
+                formRestablecerContrasena.classList.remove('d-none');
+                mostrarAlertaRecuperar(
+                    'info',
+                    'Si el correo está registrado, enviamos un código de 6 dígitos (válido por 15 minutos).'
+                );
+                codigoRecuperarInput?.focus();
+            });
+        } catch (error) {
+            mostrarAlertaRecuperar(
+                'danger',
+                error instanceof ErrorApi ? error.message : 'No se pudo enviar el código. Intenta de nuevo.'
+            );
+        }
+    });
+}
+
+if (formRestablecerContrasena) {
+    formRestablecerContrasena.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        ocultarAlertaRecuperar();
+
+        const codigo = codigoRecuperarInput.value.trim();
+        const nuevaContrasena = nuevaContrasenaInput.value.trim();
+        const boton = formRestablecerContrasena.querySelector('button[type="submit"]');
+
+        if (!cumpleRequisitosContrasena(nuevaContrasena)) {
+            mostrarAlertaRecuperar(
+                'warning',
+                'La nueva contraseña debe tener entre 8 y 20 caracteres, mayúscula, minúscula, número y carácter especial.'
+            );
+            return;
+        }
+
+        try {
+            await conCarga(boton, 'Actualizando...', async () => {
+                await pedir('/api/auth/restablecer-contrasena', {
+                    metodo: 'POST',
+                    cuerpo: { correo: correoEnRecuperacion, codigo, nuevaContrasena }
+                });
+
+                const modal = window.bootstrap?.Modal.getInstance(modalRecuperarEl);
+                modal?.hide();
+
+                const emailLogin = document.getElementById('emailLogin');
+                if (emailLogin) emailLogin.value = correoEnRecuperacion;
+                alert('✅ ¡Contraseña actualizada! Ya puedes iniciar sesión.');
+                contrasenaLogin?.focus();
+            });
+        } catch (error) {
+            mostrarAlertaRecuperar(
+                'danger',
+                error instanceof ErrorApi ? error.message : 'No se pudo restablecer la contraseña.'
+            );
+        }
+    });
+}
