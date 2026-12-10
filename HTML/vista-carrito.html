@@ -138,6 +138,60 @@
                         <span class="fs-4 fw-bold texto-tomato" id="resumen-total">$0</span>
                     </div>
 
+                    <div id="datos-envio-pedido" class="mb-4 pt-3 border-top border-secondary-subtle">
+                      <h3 class="h6 fw-bold text-white mb-3">
+                        <i class="bi bi-geo-alt texto-tomato me-1"></i> Datos de envío
+                      </h3>
+
+                      <div class="row g-2">
+                        <div class="col-12 col-sm-6">
+                          <label for="envio-ciudad" class="form-label small text-white-50 mb-1">Ciudad</label>
+                          <input
+                            type="text"
+                            id="envio-ciudad"
+                            name="ciudad"
+                            class="form-control form-control-sm bg-dark text-white border-secondary"
+                            placeholder="Ej. Bogotá"
+                            required
+                          />
+                        </div>
+
+                        <div class="col-12 col-sm-6">
+                          <label for="envio-telefono" class="form-label small text-white-50 mb-1">Teléfono</label>
+                          <input
+                            type="tel"
+                            id="envio-telefono"
+                            name="telefono"
+                            class="form-control form-control-sm bg-dark text-white border-secondary"
+                            placeholder="Ej. 3001234567"
+                            required
+                          />
+                        </div>
+
+                        <div class="col-12">
+                          <label for="envio-barrio" class="form-label small text-white-50 mb-1">Barrio</label>
+                          <input
+                            type="text"
+                            id="envio-barrio"
+                            name="barrio"
+                            class="form-control form-control-sm bg-dark text-white border-secondary"
+                            placeholder="Ej. San Mateo"
+                            required
+                          />
+                        </div>
+
+                        <div class="col-12">
+                          <label for="envio-direccion" class="form-label small text-white-50 mb-1">Dirección</label>
+                          <input
+                            type="text"
+                            id="envio-direccion"
+                            name="direccion"
+                            class="form-control form-control-sm bg-dark text-white border-secondary"
+                            required
+                          />
+                        </div>
+                      </div>
+                    </div>
                    
                     <button type="button" id="btn-finalizar-pedido" class="btn btn-pedido w-100 justify-content-center" disabled>
                         <span>Finalizar Pedido</span>
@@ -229,6 +283,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-  <script src="../JS/carrito.js"></script>
+  <script type="module" src="../JS/paginas/carrito.js"></script>
 </body>
 </html>
