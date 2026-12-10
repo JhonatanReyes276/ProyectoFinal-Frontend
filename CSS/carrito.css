@@ -85,3 +85,12 @@
 .text-tomato {
   color: #ff6b4a;
 }
+/* Mantener el navbar siempre por encima del resumen sticky al hacer scroll */
+.navbar-bs.sticky-top {
+  z-index: 1030;
+}
+
+aside .tarjeta.sticky-lg-top {
+  z-index: 10;
+  top: 96px !important;
+}
