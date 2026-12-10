@@ -103,17 +103,45 @@
             <li class="nav-item">
               <a class="nav-link" href="../taller.html">Taller 2D</a>
             </li>
-            <li class="nav-item">
+            <li class="nav-item" data-ver="ADMIN">
               <a class="nav-link" href="admin.html">Admin</a>
+            </li>
+            <li class="nav-item" data-ver="ADMIN">
+              <a class="nav-link" href="../vistasPedidos.html">Pedidos</a>
             </li>
           </ul>
 
-          <a
-            href="#"
-            class="carrito text-decoration-none d-none d-md-flex align-items-center"
-          >
-            <i class="bi bi-cart3 fs-4"></i><span class="badge">0</span>
-          </a>
+          <div class="d-flex align-items-center gap-3">
+            <a
+              href="../login.html"
+              class="btn btn-outline-light btn-sm rounded-pill px-3"
+              data-ver="sin-sesion"
+            >
+              Iniciar Sesión
+            </a>
+
+            <div
+              class="d-flex align-items-center gap-2 text-white small d-none"
+              data-ver="con-sesion"
+              hidden
+            >
+              <span id="quien" class="d-flex align-items-center gap-2"></span>
+              <button
+                type="button"
+                id="salir"
+                class="btn btn-danger btn-sm rounded-pill px-3"
+              >
+                Salir
+              </button>
+            </div>
+
+            <a
+              href="../vista-carrito.html"
+              class="carrito text-decoration-none d-none d-md-flex align-items-center"
+            >
+              <i class="bi bi-cart3 fs-4"></i><span class="badge">0</span>
+            </a>
+          </div>
         </div>
       </div>
     </nav>
@@ -348,10 +376,13 @@
                     <div id="dropzone-placeholder" class="dropzone-placeholder">
                       <i class="bi bi-cloud-arrow-up fs-2"></i>
                       <span>Arrastra una imagen o haz clic para subir</span>
-                      <small>PNG, JPG</small>
+                      <small>PNG, JPG, WEBP</small>
                     </div>
                   </label>
                   <input type="file" id="imagen" accept="image/*" hidden />
+                  <select id="imagen-existente" class="form-select form-select-sm mt-2">
+                    <option value="">O reutilizar una imagen ya guardada...</option>
+                  </select>
                 </div>
                 <div class="col-12 d-flex justify-content-end gap-2">
                   <button
@@ -361,11 +392,13 @@
                   >
                     Cancelar
                   </button>
-                  <input
+                  <button
+                    id="btn-guardar-producto"
                     class="btn btn-tomato"
                     type="submit"
-                    value="Guardar producto"
-                  />
+                  >
+                    Guardar producto
+                  </button>
                 </div>
               </form>
             </div>
@@ -442,6 +475,7 @@
               </button>
               <button
                 type="button"
+                id="btn-confirmar-eliminar"
                 class="btn btn-tomato btn-sm"
                 onclick="confirmarEliminar()"
               >
@@ -452,6 +486,8 @@
         </div>
       </div>
     </main>
+
+    <div id="avisos" class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080" aria-live="polite"></div>
 
     <footer class="footer">
       <div class="container py-5">
@@ -593,7 +629,6 @@
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
       crossorigin="anonymous"
     ></script>
-    <script src="../../JS/datos.js" defer></script>
-    <script src="../../JS/admin.js" defer></script>
+    <script type="module" src="../../JS/paginas/admin.js"></script>
   </body>
 </html>
