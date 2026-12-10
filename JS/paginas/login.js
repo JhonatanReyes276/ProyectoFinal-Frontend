@@ -151,7 +151,7 @@ if (registroForm) {
             const valor = contrasena.value;
             requisitos.classList.toggle('mostrar', valor.length > 0);
 
-            document.getElementById('longitud').classList.toggle('valido', valor.length >= 8 && valor.length <= 20);
+            document.getElementById('longitud').classList.toggle('valido', valor.length >= 8 && valor.length <= 72);
             document.getElementById('mayuscula').classList.toggle('valido', /[A-Z]/.test(valor));
             document.getElementById('minuscula').classList.toggle('valido', /[a-z]/.test(valor));
             document.getElementById('numero').classList.toggle('valido', /[0-9]/.test(valor));
@@ -187,4 +187,4 @@ if (contrasenaLogin && botonMostrarLogin) {
             if (iconoLogin) iconoLogin.classList.replace('fa-eye-slash', 'fa-eye');
         }
     });
-}
+}valor.length <= 20
