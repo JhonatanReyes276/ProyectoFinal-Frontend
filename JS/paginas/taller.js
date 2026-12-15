@@ -18,7 +18,7 @@ const RUTA_PRODUCTOS = "/api/productos";
 const RUTA_VARIANTES = "/api/productos-variantes";
 const RUTA_TALLAS = "/api/tallas";
 const RUTA_COLORES = "/api/colores";
-const RUTA_CATEGORIAS_DISENO = "/api/categoriadisenio";
+const RUTA_CATEGORIAS_DISENO = "/api/categorias-diseño";
 const RUTA_DISENOS = "/api/diseños";
 
 const COLORES = {
@@ -1030,7 +1030,7 @@ function construirCuerpoDiseno(d) {
   return {
     nombre: d.nombre,
     imagen: d.imagenUrl,
-    categoriaDisenio: d.categoriaId
+    categoriaDisenioId: d.categoriaId
   };
 }
 
@@ -1178,6 +1178,7 @@ botonGuardar.addEventListener("click", async function () {
 
       if (btnIrCarrito) btnIrCarrito.disabled = false;
     });
+    botonGuardar.disabled = true;
   } catch (error) {
     console.error("Error guardando el pedido:", error);
     avisar(

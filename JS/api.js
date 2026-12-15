@@ -13,7 +13,8 @@ export async function pedir(ruta, { metodo = 'GET', cuerpo } = {}) {
     const encabezados = {};
     if (cuerpo !== undefined) encabezados['Content-Type'] = 'application/json';
 
-    const token = ruta.startsWith('/api/auth/') ? null : leerToken();
+    const rutaPublica = ruta === '/api/categorias-diseño';
+    const token = ruta.startsWith('/api/auth/') || rutaPublica ? null : leerToken();
     if (token) encabezados['Authorization'] = `Bearer ${token}`;
 
     let respuesta;
