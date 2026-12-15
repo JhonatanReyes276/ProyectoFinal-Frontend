@@ -125,7 +125,27 @@ function puntoEvento(canvas, e) {
 }
 
 function idCategoriaDiseno(c) {
-  return c.idCategoriaDiseno ?? c.idCategoriaDisenio ?? c.id;
+  return c.idCategoriaDiseno ?? c.idCategoriaDisenio ?? c.idCategoria ?? c.id;
+}
+
+function nombreCategoriaDiseno(c) {
+  return c.nombre ?? c.nombreCategoria ?? c.nombreCategoriaDisenio ?? c.categoria ?? "";
+}
+
+function normalizarCategoriasDiseno(respuesta) {
+  const lista = Array.isArray(respuesta)
+    ? respuesta
+    : Array.isArray(respuesta?.categorias)
+      ? respuesta.categorias
+      : Array.isArray(respuesta?.data)
+        ? respuesta.data
+        : Array.isArray(respuesta?.items)
+          ? respuesta.items
+          : [];
+
+  return lista.filter(function (c) {
+    return c && idCategoriaDiseno(c) != null && nombreCategoriaDiseno(c);
+  });
 }
 
 
@@ -145,7 +165,7 @@ function precioUnitario(p) {
 
 
 //  API, CARGAR PRENDAS DE LA LISTA
-// Arma el objeto de taller con lo que respondió la API
+// Arma el objeto de taller con lo que respondio la API
 function armarProductoTaller(producto, variantes, item) {
   const conImagen = variantes.find(function (v) { return v.imagenUrl; });
   const colores = [...new Set(variantes.map(function (v) { return v.colorNombre; }))];
@@ -228,22 +248,39 @@ async function completarImagenes(productos) {
 }
 
 async function cargarCategoriasDiseno() {
+  let errorCarga = null;
+
   try {
-    categoriasDiseno = (await pedir(RUTA_CATEGORIAS_DISENO)) || [];
+    categoriasDiseno = normalizarCategoriasDiseno(await pedir(RUTA_CATEGORIAS_DISENO));
   } catch (error) {
     console.warn("No se pudieron cargar las categorías de diseño:", error);
     categoriasDiseno = [];
+    errorCarga = error;
   }
 
   if (!selectCategoriaDiseno) return;
 
   selectCategoriaDiseno.innerHTML = "";
+  const opcionInicial = document.createElement("option");
+  opcionInicial.value = "";
+  opcionInicial.textContent = categoriasDiseno.length
+    ? "Selecciona una categoría"
+    : "No hay categorías disponibles";
+  opcionInicial.disabled = true;
+  opcionInicial.selected = true;
+  selectCategoriaDiseno.appendChild(opcionInicial);
+
   categoriasDiseno.forEach(function (c) {
     const opcion = document.createElement("option");
     opcion.value = idCategoriaDiseno(c);
-    opcion.textContent = c.nombre;
+    opcion.textContent = nombreCategoriaDiseno(c);
     selectCategoriaDiseno.appendChild(opcion);
   });
+
+  selectCategoriaDiseno.disabled = categoriasDiseno.length === 0;
+  if (errorCarga) {
+    avisar("No se pudieron cargar las categorías. Vuelve a iniciar sesión.", true);
+  }
 }
 
 //  EFECTO BORDADO
@@ -992,8 +1029,8 @@ function buscarVariante(p) {
 function construirCuerpoDiseno(d) {
   return {
     nombre: d.nombre,
-    imagenUrl: d.imagenUrl,
-    categoriaDisenoId: d.categoriaId
+    imagen: d.imagenUrl,
+    categoriaDisenio: d.categoriaId
   };
 }
 
@@ -1007,6 +1044,14 @@ async function asegurarDiseno(p) {
 
   if (!d.imagenUrl) {
     d.imagenUrl = await subirImagenASupabase(d.archivo);
+  }
+
+  if (!d.categoriaId) {
+    throw new Error("Selecciona una categoría.");
+  }
+
+  if (!d.imagenUrl) {
+    throw new Error("La imagen no se pudo subir.");
   }
 
   const creado = await pedir(RUTA_DISENOS, {
